@@ -1,6 +1,6 @@
 # Day 14 任务 3：手写循环与 LangGraph 对照
 
-对照对象是 [run_agent](fin_agent/tool_round.py) 和 [run_graph_agent](fin_agent/graph_agent.py)。两者接收相同的模型接口、问题、截止日期、工具调用上限、总超时和重试次数，并返回 `RunResult`。
+对照对象是 [run_agent](../../../fin_agent/tool_round.py) 和 [run_graph_agent](../../../fin_agent/graph_agent.py)。两者接收相同的模型接口、问题、截止日期、工具调用上限、总超时和重试次数，并返回 `RunResult`。
 
 | 关注点 | 手写实现 | LangGraph 实现 |
 |---|---|---|
@@ -14,7 +14,7 @@
 | 上限和超时 | `max_steps` 计工具调用；线程等待共享总截止时间 | 同样计工具调用和共享截止时间；另设置图的 `recursion_limit` 作为图执行步数限制 |
 | 状态持久化 | 当前没有检查点 | 当前图没有配置 checkpointer，因此也不支持重启恢复 |
 
-两者共用 [工具契约和执行器](fin_agent/tool_contracts.py)。模型只能提供允许的 `symbol`；应用负责传入 `cutoff`。执行器再分派到行情或公告函数。实际缓存和 Futu 访问由 [tools.py](fin_agent/tools.py) 完成。
+两者共用 [工具契约和执行器](../../../fin_agent/tool_contracts.py)。模型只能提供允许的 `symbol`；应用负责传入 `cutoff`。执行器再分派到行情或公告函数。实际缓存和 Futu 访问由 [tools.py](../../../fin_agent/tools.py) 完成。
 
 ## 一次对照运行
 

@@ -1,6 +1,6 @@
 # Day 14：真实工具调用轨迹分析
 
-分析对象是 [运行记录](runs/61ca7d4639ca4791a3f7390795b0b49b.json)。用户问题是“查询腾讯的公告和最新的交易日的收盘价”，截止日期为 `2026-11-16`，运行状态为 `completed`。
+分析对象是 [运行记录](../../../runs/61ca7d4639ca4791a3f7390795b0b49b.json)。用户问题是“查询腾讯的公告和最新的交易日的收盘价”，截止日期为 `2026-11-16`，运行状态为 `completed`。
 
 1. **用户输入**。轨迹的第一条消息为 `role: user`，内容是用户问题。截止日期保存在运行记录的 `as_of` 字段。
 2. **模型提出工具调用**。接下来是一条 `role: assistant` 消息，其中的 `tool_calls` 数组包含两个调用：`get_prices` 的 ID 是 `call_00_da3V13vUk5yaeqzqnTbu3886`，`get_filings` 的 ID 是 `call_01_Zj0d5HI5WvKwVuNqAg7p2903`。两者属于同一条 assistant 消息。

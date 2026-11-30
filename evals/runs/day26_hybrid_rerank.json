@@ -1,0 +1,1415 @@
+{
+  "run_id": "day26_hybrid_rerank",
+  "created_at": "2026-11-23T08:59:09Z",
+  "as_of": "2026-11-19",
+  "allowed_symbols": [
+    "HK.00700",
+    "HK.01698"
+  ],
+  "rrf_k": 60,
+  "reranker_model": "fin-agent/bge-reranker-v2-m3-int8",
+  "reranker_model_source": "onnx-community/bge-reranker-v2-m3-ONNX (INT8)",
+  "reranker_score_scale": "raw cross-encoder scores; not probabilities",
+  "reranker_type": "multilingual_cross_encoder",
+  "source_top_k": 5,
+  "hand_calculation_check": {
+    "question_id": "D22-Q2",
+    "chunk_id": "tencent_hk00700_2025_annual_results:p003:c001",
+    "keyword_rank": 2,
+    "vector_rank": 2,
+    "calculation": "1/(60+2) + 1/(60+2)",
+    "score": 0.03225806451612903
+  },
+  "notes": [
+    "RRF is calculated over the union of each baseline's top five; candidates outside both top-five lists cannot be recovered here.",
+    "Reranking uses cross-encoder relevance scores over the original chunk searchable text, while preserving RRF scores and ranks.",
+    "Gold-page ranks are a fixed-label proxy, not complete human relevance judgments."
+  ],
+  "questions": [
+    {
+      "question_id": "D22-Q1",
+      "question": "腾讯控股截至二零二五年十二月三十一日止年度的收入是多少？",
+      "gold_document_id": "tencent_hk00700_2025_annual_results",
+      "gold_evidence_pages": [
+        2
+      ],
+      "candidate_union_count": 9,
+      "gold_page_ranks": {
+        "keyword_top5": [],
+        "vector_top5": [],
+        "rrf_before_rerank": [],
+        "cross_encoder_after_rerank": []
+      },
+      "fusion_candidates": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c003",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "keyword": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": 8.74841022491455,
+          "post_rerank_rank": 1,
+          "page": 7,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務截至二零二五年十二月三十一日止年度的收入同比增長16% 至人民幣3,693 億元。本土市場遊戲收入為人民幣1,642 億元，同比增長18%，得益於近期發佈的《三角洲行動》的強勁表現，以及《王者榮耀》、《和平精英》等長青遊戲及《無畏契約》系列（個人電腦端及移動端）的收入增長。國際市場遊戲收入為人民幣774 億元，同比增長33%（按固定匯率計算為32%），得益於Supercell旗下遊戲及《PUBG MOBILE》的收入增長",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c001",
+          "rrf_score": 0.0310096154,
+          "rank_by_source": {
+            "keyword": 5,
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154,
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 8.577929496765137,
+          "post_rerank_rank": 2,
+          "page": 7,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "收入。截至二零二五年十二月三十一日止年度的收入同比增長14% 至人民幣7,518億元。下表載列本集團截至二零二五年及二零二四年十二月三十一日止年度按分部劃分的收入。",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p025:c001",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "keyword": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625
+          },
+          "pre_rerank_rank": 8,
+          "rerank_score": 8.26948356628418,
+          "post_rerank_rank": 3,
+          "page": 25,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "財務資料 / 綜合收益表 / 截至二零二五年十二月三十一日止年度 / 截至十二月三十一日止年度 / 二零二五年 | 二零二四年 / 附註 | 人民幣百萬元 | 人民幣百萬元 / 收入 / 增值服務 | 369,281 | 319,168 / 營銷服務 | 144,973 | 121,374 / 金融科技及企業服務 | 229,435 | 211,956 / 其他 | 8,077 | 7,759 / 2 | 751,766 | 660,257 / 收入成本 | 3 | (329,173",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p008:c001",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "keyword": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159
+          },
+          "pre_rerank_rank": 6,
+          "rerank_score": 7.520841598510742,
+          "post_rerank_rank": 4,
+          "page": 8,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 金融科技及企業服務業務截至二零二五年十二月三十一日止年度的收入同比增長8% 至人民幣2,294 億元。金融科技服務收入同比以高個位數百分比增長，乃由於理財服務、消費貸款服務及商業支付活動的收入增加。企業服務收入同比增長接近20%，得益於國內及海外對雲服務的需求（包括對AI 相關服務的需求）增加，以及由於微信小店交易額上升而帶動的商家技術服務費收入增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p011:c003",
+          "rrf_score": 0.0161290323,
+          "rank_by_source": {
+            "keyword": 2
+          },
+          "contribution_by_source": {
+            "keyword": 0.0161290323
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 7.339665412902832,
+          "post_rerank_rank": 5,
+          "page": 11,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務二零二五年第四季的收入同比增長14% 至人民幣899 億元。本土市場遊戲收入為人民幣382 億元，同比增長15%，得益於《三角洲行動》與《無畏契約》系列（個人電腦端及移動端）的收入增長，以及《鳴潮》的增量收入貢獻。國際市場遊戲收入為人民幣211 億元，同比增長32%（按固定匯率計算為31%），主要得益於Supercell 旗下遊戲及《PUBG MOBILE》的收入增長，以及《鳴潮》的增量收入貢獻。社交網絡收入同比增長3%",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p026:c001",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "vector": 1
+          },
+          "contribution_by_source": {
+            "vector": 0.0163934426
+          },
+          "pre_rerank_rank": 3,
+          "rerank_score": 7.151144504547119,
+          "post_rerank_rank": 6,
+          "page": 26,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "綜合全面收益表 / 截至二零二五年十二月三十一日止年度 / 截至十二月三十一日止年度 / 二零二五年 | 二零二四年 / 人民幣百萬元 | 人民幣百萬元 / 年度盈利 | 229,801 | 196,467",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c007",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": 5.9991044998168945,
+          "post_rerank_rank": 7,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(c) 截至二零二五年十二月三十一日止年度，其他公允價值收益╱（虧損）淨額主要包括其他投資相關金融資產及負債的收益淨額約人民幣9.17 億元（二零二四年：虧損淨額約人民幣9.12 億元）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c006",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 9,
+          "rerank_score": 5.897078514099121,
+          "post_rerank_rank": 8,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(b) 截至二零二五年十二月三十一日止年度，以公允價值計量且其變動計入損益的金融資產的公允價值收益淨額主要包括因若干投資公司估值變動產生的收益淨額約人民幣10.76 億元（二零二四年：人民幣29.88 億元）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p009:c007",
+          "rrf_score": 0.0161290323,
+          "rank_by_source": {
+            "vector": 2
+          },
+          "contribution_by_source": {
+            "vector": 0.0161290323
+          },
+          "pre_rerank_rank": 4,
+          "rerank_score": 5.835038185119629,
+          "post_rerank_rank": 9,
+          "page": 9,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "所得稅開支。截至二零二五年十二月三十一日止年度的所得稅開支同比增長5% 至人民幣475 億元，主要反映經營盈利增長，部分被本年度確認的預提所得稅撥備減少所抵銷。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        }
+      ],
+      "final_top5": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c003",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "keyword": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": 8.74841022491455,
+          "post_rerank_rank": 1,
+          "page": 7,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務截至二零二五年十二月三十一日止年度的收入同比增長16% 至人民幣3,693 億元。本土市場遊戲收入為人民幣1,642 億元，同比增長18%，得益於近期發佈的《三角洲行動》的強勁表現，以及《王者榮耀》、《和平精英》等長青遊戲及《無畏契約》系列（個人電腦端及移動端）的收入增長。國際市場遊戲收入為人民幣774 億元，同比增長33%（按固定匯率計算為32%），得益於Supercell旗下遊戲及《PUBG MOBILE》的收入增長",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c001",
+          "rrf_score": 0.0310096154,
+          "rank_by_source": {
+            "keyword": 5,
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154,
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 8.577929496765137,
+          "post_rerank_rank": 2,
+          "page": 7,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "收入。截至二零二五年十二月三十一日止年度的收入同比增長14% 至人民幣7,518億元。下表載列本集團截至二零二五年及二零二四年十二月三十一日止年度按分部劃分的收入。",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p025:c001",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "keyword": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625
+          },
+          "pre_rerank_rank": 8,
+          "rerank_score": 8.26948356628418,
+          "post_rerank_rank": 3,
+          "page": 25,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "財務資料 / 綜合收益表 / 截至二零二五年十二月三十一日止年度 / 截至十二月三十一日止年度 / 二零二五年 | 二零二四年 / 附註 | 人民幣百萬元 | 人民幣百萬元 / 收入 / 增值服務 | 369,281 | 319,168 / 營銷服務 | 144,973 | 121,374 / 金融科技及企業服務 | 229,435 | 211,956 / 其他 | 8,077 | 7,759 / 2 | 751,766 | 660,257 / 收入成本 | 3 | (329,173",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p008:c001",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "keyword": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159
+          },
+          "pre_rerank_rank": 6,
+          "rerank_score": 7.520841598510742,
+          "post_rerank_rank": 4,
+          "page": 8,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 金融科技及企業服務業務截至二零二五年十二月三十一日止年度的收入同比增長8% 至人民幣2,294 億元。金融科技服務收入同比以高個位數百分比增長，乃由於理財服務、消費貸款服務及商業支付活動的收入增加。企業服務收入同比增長接近20%，得益於國內及海外對雲服務的需求（包括對AI 相關服務的需求）增加，以及由於微信小店交易額上升而帶動的商家技術服務費收入增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p011:c003",
+          "rrf_score": 0.0161290323,
+          "rank_by_source": {
+            "keyword": 2
+          },
+          "contribution_by_source": {
+            "keyword": 0.0161290323
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 7.339665412902832,
+          "post_rerank_rank": 5,
+          "page": 11,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務二零二五年第四季的收入同比增長14% 至人民幣899 億元。本土市場遊戲收入為人民幣382 億元，同比增長15%，得益於《三角洲行動》與《無畏契約》系列（個人電腦端及移動端）的收入增長，以及《鳴潮》的增量收入貢獻。國際市場遊戲收入為人民幣211 億元，同比增長32%（按固定匯率計算為31%），主要得益於Supercell 旗下遊戲及《PUBG MOBILE》的收入增長，以及《鳴潮》的增量收入貢獻。社交網絡收入同比增長3%",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        }
+      ]
+    },
+    {
+      "question_id": "D22-Q2",
+      "question": "腾讯控股董事会建议就截至二零二五年十二月三十一日止年度派发的末期股息是每股多少？",
+      "gold_document_id": "tencent_hk00700_2025_annual_results",
+      "gold_evidence_pages": [
+        3
+      ],
+      "candidate_union_count": 8,
+      "gold_page_ranks": {
+        "keyword_top5": [
+          2
+        ],
+        "vector_top5": [
+          2
+        ],
+        "rrf_before_rerank": [
+          2
+        ],
+        "cross_encoder_after_rerank": [
+          1
+        ]
+      },
+      "fusion_candidates": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p003:c001",
+          "rrf_score": 0.0322580645,
+          "rank_by_source": {
+            "keyword": 2,
+            "vector": 2
+          },
+          "contribution_by_source": {
+            "keyword": 0.0161290323,
+            "vector": 0.0161290323
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": 10.531739234924316,
+          "post_rerank_rank": 1,
+          "page": 3,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "股息 / 董事會建議就截至二零二五年十二月三十一日止年度派發末期股息每股5.30 港元（二零二四年：每股4.50 港元），惟須待股東在二零二六年股東週年大會上批准後，方可作實。該等建議股息預期將於二零二六年六月一日派發予於二零二六年五月二十日名列本公司股東名冊的股東。",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p039:c008",
+          "rrf_score": 0.0322664585,
+          "rank_by_source": {
+            "keyword": 3,
+            "vector": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159,
+            "vector": 0.0163934426
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 10.350269317626953,
+          "post_rerank_rank": 2,
+          "page": 39,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "根據董事會於二零二六年三月十八日通過並須於二零二六年股東週年大會上經股東批准的一項決議案，建議派發截至二零二五年十二月三十一日止年度的末期股息每股5.30 港元（二零二四年：每股4.50 港元）。此擬派股息並未於該等綜合財務報表的應付股息中反映。",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c006",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 4,
+          "rerank_score": 0.7558677792549133,
+          "post_rerank_rank": 3,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(b) 截至二零二五年十二月三十一日止年度，以公允價值計量且其變動計入損益的金融資產的公允價值收益淨額主要包括因若干投資公司估值變動產生的收益淨額約人民幣10.76 億元（二零二四年：人民幣29.88 億元）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c005",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 0.7339369058609009,
+          "post_rerank_rank": 4,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 因若干聯營公司發行新股權而攤薄本集團所持該等聯營公司的股權權益產生的總收益淨額約為人民幣6 百萬元（二零二四年：人民幣36.59 億元）（附註8）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p026:c001",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "keyword": 5
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": 0.3198454976081848,
+          "post_rerank_rank": 5,
+          "page": 26,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "綜合全面收益表 / 截至二零二五年十二月三十一日止年度 / 截至十二月三十一日止年度 / 二零二五年 | 二零二四年 / 人民幣百萬元 | 人民幣百萬元 / 年度盈利 | 229,801 | 196,467",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c007",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 8,
+          "rerank_score": 0.24952171742916107,
+          "post_rerank_rank": 6,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(c) 截至二零二五年十二月三十一日止年度，其他公允價值收益╱（虧損）淨額主要包括其他投資相關金融資產及負債的收益淨額約人民幣9.17 億元（二零二四年：虧損淨額約人民幣9.12 億元）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p051:c005",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "keyword": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426
+          },
+          "pre_rerank_rank": 3,
+          "rerank_score": -0.8162428140640259,
+          "post_rerank_rank": 7,
+          "page": 51,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(b) 符合資格收取建議末期股息 / 為釐定股東收取建議末期股息之資格，本公司將於以下所載日期暫停辦理股份過戶登記手續：",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p051:c010",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "keyword": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625
+          },
+          "pre_rerank_rank": 6,
+          "rerank_score": -0.9543364644050598,
+          "post_rerank_rank": 8,
+          "page": 51,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "於上述暫停辦理手續期間，任何股份過戶將不予登記。為符合資格出席二零二六年股東週年大會並於會上投票以及符合資格收取建議末期股息，最遲須於上述之最後時限前將所有正式填妥的過戶表格連同有關股票送達本公司的股份過戶登記分處香港中央證券登記有限公司辦理登記手續，地址為香港灣仔皇后大道東183號合和中心17 樓1712-1716 號舖。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        }
+      ],
+      "final_top5": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p003:c001",
+          "rrf_score": 0.0322580645,
+          "rank_by_source": {
+            "keyword": 2,
+            "vector": 2
+          },
+          "contribution_by_source": {
+            "keyword": 0.0161290323,
+            "vector": 0.0161290323
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": 10.531739234924316,
+          "post_rerank_rank": 1,
+          "page": 3,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "股息 / 董事會建議就截至二零二五年十二月三十一日止年度派發末期股息每股5.30 港元（二零二四年：每股4.50 港元），惟須待股東在二零二六年股東週年大會上批准後，方可作實。該等建議股息預期將於二零二六年六月一日派發予於二零二六年五月二十日名列本公司股東名冊的股東。",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p039:c008",
+          "rrf_score": 0.0322664585,
+          "rank_by_source": {
+            "keyword": 3,
+            "vector": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159,
+            "vector": 0.0163934426
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 10.350269317626953,
+          "post_rerank_rank": 2,
+          "page": 39,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "根據董事會於二零二六年三月十八日通過並須於二零二六年股東週年大會上經股東批准的一項決議案，建議派發截至二零二五年十二月三十一日止年度的末期股息每股5.30 港元（二零二四年：每股4.50 港元）。此擬派股息並未於該等綜合財務報表的應付股息中反映。",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c006",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 4,
+          "rerank_score": 0.7558677792549133,
+          "post_rerank_rank": 3,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(b) 截至二零二五年十二月三十一日止年度，以公允價值計量且其變動計入損益的金融資產的公允價值收益淨額主要包括因若干投資公司估值變動產生的收益淨額約人民幣10.76 億元（二零二四年：人民幣29.88 億元）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c005",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 0.7339369058609009,
+          "post_rerank_rank": 4,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 因若干聯營公司發行新股權而攤薄本集團所持該等聯營公司的股權權益產生的總收益淨額約為人民幣6 百萬元（二零二四年：人民幣36.59 億元）（附註8）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p026:c001",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "keyword": 5
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": 0.3198454976081848,
+          "post_rerank_rank": 5,
+          "page": 26,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "綜合全面收益表 / 截至二零二五年十二月三十一日止年度 / 截至十二月三十一日止年度 / 二零二五年 | 二零二四年 / 人民幣百萬元 | 人民幣百萬元 / 年度盈利 | 229,801 | 196,467",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        }
+      ]
+    },
+    {
+      "question_id": "D22-Q3",
+      "question": "腾讯控股截至二零二六年六月三十日止六个月的收入是多少？",
+      "gold_document_id": "tencent_hk00700_2026_interim_results",
+      "gold_evidence_pages": [
+        2
+      ],
+      "candidate_union_count": 10,
+      "gold_page_ranks": {
+        "keyword_top5": [],
+        "vector_top5": [],
+        "rrf_before_rerank": [],
+        "cross_encoder_after_rerank": []
+      },
+      "fusion_candidates": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p010:c002",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 2.7196531295776367,
+          "post_rerank_rank": 1,
+          "page": 10,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "未經審核 / 截至下列日期止三個月 / 二零二五年 | 二零二四年 / 十二月三十一日 | 十二月三十一日 / （人民幣百萬元） / 收入 | 194,371 | 172,446 / 收入成本 | (86,082) | (81,793) / 毛利 | 108,289 | 90,653 / 銷售及市場推廣開支 | (12,983) | (10,285) / 一般及行政開支 | (36,283) | (31,403) / 其他收益╱（虧損）淨額 | 1,315 | 2,513 / 經",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p016:c002",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "keyword": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": 2.6696016788482666,
+          "post_rerank_rank": 2,
+          "page": 16,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務收入環比下降6% 至人民幣899 億元。本土市場遊戲收入為人民幣382 億元，環比下降11%，主要由於第四季商業化及收入的季節性下降。國際市場遊戲收入為人民幣211 億元，環比增長1%。社交網絡收入為人民幣306 億元，環比下降5%，反映本土市場手機遊戲應用收入的季節性下降。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p011:c003",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "keyword": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 2.5454800128936768,
+          "post_rerank_rank": 3,
+          "page": 11,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務二零二五年第四季的收入同比增長14% 至人民幣899 億元。本土市場遊戲收入為人民幣382 億元，同比增長15%，得益於《三角洲行動》與《無畏契約》系列（個人電腦端及移動端）的收入增長，以及《鳴潮》的增量收入貢獻。國際市場遊戲收入為人民幣211 億元，同比增長32%（按固定匯率計算為31%），主要得益於Supercell 旗下遊戲及《PUBG MOBILE》的收入增長，以及《鳴潮》的增量收入貢獻。社交網絡收入同比增長3%",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p012:c001",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "keyword": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159
+          },
+          "pre_rerank_rank": 6,
+          "rerank_score": 2.1297669410705566,
+          "post_rerank_rank": 4,
+          "page": 12,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 金融科技及企業服務業務二零二五年第四季的收入同比增長8% 至人民幣608 億元。金融科技服務收入增長主要由於理財服務及商業支付活動的收入增加。企業服務收入同比增速提升至22%，得益於國內及海外市場雲服務的收入增加（包括AI 相關服務的收入），以及主要由於微信小店交易額擴大而帶動的商家技術服務費收入增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p017:c003",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 10,
+          "rerank_score": 1.9577101469039917,
+          "post_rerank_rank": 5,
+          "page": 17,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "分佔聯營公司及合營公司盈利╱（虧損）淨額。我們於二零二五年第四季錄得分佔聯營公司及合營公司盈利人民幣68 億元，上季分佔盈利人民幣78 億元。二零二五年第四季的非國際財務報告準則分佔聯營公司及合營公司盈利人民幣91 億元，上季分佔盈利人民幣103 億元。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c003",
+          "rrf_score": 0.0161290323,
+          "rank_by_source": {
+            "keyword": 2
+          },
+          "contribution_by_source": {
+            "keyword": 0.0161290323
+          },
+          "pre_rerank_rank": 3,
+          "rerank_score": 1.4518994092941284,
+          "post_rerank_rank": 6,
+          "page": 7,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務截至二零二五年十二月三十一日止年度的收入同比增長16% 至人民幣3,693 億元。本土市場遊戲收入為人民幣1,642 億元，同比增長18%，得益於近期發佈的《三角洲行動》的強勁表現，以及《王者榮耀》、《和平精英》等長青遊戲及《無畏契約》系列（個人電腦端及移動端）的收入增長。國際市場遊戲收入為人民幣774 億元，同比增長33%（按固定匯率計算為32%），得益於Supercell旗下遊戲及《PUBG MOBILE》的收入增長",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c005",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 8,
+          "rerank_score": 0.8726176619529724,
+          "post_rerank_rank": 7,
+          "page": 36,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 因若干聯營公司發行新股權而攤薄本集團所持該等聯營公司的股權權益產生的總收益淨額約為人民幣6 百萬元（二零二四年：人民幣36.59 億元）（附註8）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p008:c001",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "keyword": 5
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154
+          },
+          "pre_rerank_rank": 9,
+          "rerank_score": 0.7188528776168823,
+          "post_rerank_rank": 8,
+          "page": 8,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 金融科技及企業服務業務截至二零二五年十二月三十一日止年度的收入同比增長8% 至人民幣2,294 億元。金融科技服務收入同比以高個位數百分比增長，乃由於理財服務、消費貸款服務及商業支付活動的收入增加。企業服務收入同比增長接近20%，得益於國內及海外對雲服務的需求（包括對AI 相關服務的需求）增加，以及由於微信小店交易額上升而帶動的商家技術服務費收入增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p034:c004",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "vector": 1
+          },
+          "contribution_by_source": {
+            "vector": 0.0163934426
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": -0.5419594049453735,
+          "post_rerank_rank": 9,
+          "page": 34,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(b) 截至二零二五年十二月三十一日止年度，本集團就研發產生的開支約為人民幣857.47 億元（二零二四年：人民幣706.86 億元），其中主要包括僱員福利開支約人民幣636.20 億元（二零二四年：人民幣560.61 億元）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p041:c002",
+          "rrf_score": 0.0161290323,
+          "rank_by_source": {
+            "vector": 2
+          },
+          "contribution_by_source": {
+            "vector": 0.0161290323
+          },
+          "pre_rerank_rank": 4,
+          "rerank_score": -1.3889669179916382,
+          "post_rerank_rank": 10,
+          "page": 41,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "(c) 截至二零二五年十二月三十一日止年度，已就於聯營公司的投資作出減值撥回淨額約人民幣34.27 億元（二零二四年：減值撥備淨額約人民幣82.50 億元），該等投資中大部分的可收回金額乃使用公允價值減處置成本釐定。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        }
+      ],
+      "final_top5": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p010:c002",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 2.7196531295776367,
+          "post_rerank_rank": 1,
+          "page": 10,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "未經審核 / 截至下列日期止三個月 / 二零二五年 | 二零二四年 / 十二月三十一日 | 十二月三十一日 / （人民幣百萬元） / 收入 | 194,371 | 172,446 / 收入成本 | (86,082) | (81,793) / 毛利 | 108,289 | 90,653 / 銷售及市場推廣開支 | (12,983) | (10,285) / 一般及行政開支 | (36,283) | (31,403) / 其他收益╱（虧損）淨額 | 1,315 | 2,513 / 經",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p016:c002",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "keyword": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": 2.6696016788482666,
+          "post_rerank_rank": 2,
+          "page": 16,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務收入環比下降6% 至人民幣899 億元。本土市場遊戲收入為人民幣382 億元，環比下降11%，主要由於第四季商業化及收入的季節性下降。國際市場遊戲收入為人民幣211 億元，環比增長1%。社交網絡收入為人民幣306 億元，環比下降5%，反映本土市場手機遊戲應用收入的季節性下降。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p011:c003",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "keyword": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 2.5454800128936768,
+          "post_rerank_rank": 3,
+          "page": 11,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 增值服務業務二零二五年第四季的收入同比增長14% 至人民幣899 億元。本土市場遊戲收入為人民幣382 億元，同比增長15%，得益於《三角洲行動》與《無畏契約》系列（個人電腦端及移動端）的收入增長，以及《鳴潮》的增量收入貢獻。國際市場遊戲收入為人民幣211 億元，同比增長32%（按固定匯率計算為31%），主要得益於Supercell 旗下遊戲及《PUBG MOBILE》的收入增長，以及《鳴潮》的增量收入貢獻。社交網絡收入同比增長3%",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p012:c001",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "keyword": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159
+          },
+          "pre_rerank_rank": 6,
+          "rerank_score": 2.1297669410705566,
+          "post_rerank_rank": 4,
+          "page": 12,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 金融科技及企業服務業務二零二五年第四季的收入同比增長8% 至人民幣608 億元。金融科技服務收入增長主要由於理財服務及商業支付活動的收入增加。企業服務收入同比增速提升至22%，得益於國內及海外市場雲服務的收入增加（包括AI 相關服務的收入），以及主要由於微信小店交易額擴大而帶動的商家技術服務費收入增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p017:c003",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 10,
+          "rerank_score": 1.9577101469039917,
+          "post_rerank_rank": 5,
+          "page": 17,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "分佔聯營公司及合營公司盈利╱（虧損）淨額。我們於二零二五年第四季錄得分佔聯營公司及合營公司盈利人民幣68 億元，上季分佔盈利人民幣78 億元。二零二五年第四季的非國際財務報告準則分佔聯營公司及合營公司盈利人民幣91 億元，上季分佔盈利人民幣103 億元。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        }
+      ]
+    },
+    {
+      "question_id": "D22-Q4",
+      "question": "截至二零二六年六月三十日，腾讯控股微信及 WeChat 的合并月活跃账户数是多少？",
+      "gold_document_id": "tencent_hk00700_2026_interim_results",
+      "gold_evidence_pages": [
+        3
+      ],
+      "candidate_union_count": 7,
+      "gold_page_ranks": {
+        "keyword_top5": [
+          4
+        ],
+        "vector_top5": [
+          3,
+          4
+        ],
+        "rrf_before_rerank": [
+          3,
+          5
+        ],
+        "cross_encoder_after_rerank": [
+          2,
+          5
+        ]
+      },
+      "fusion_candidates": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p003:c002",
+          "rrf_score": 0.0327868852,
+          "rank_by_source": {
+            "keyword": 1,
+            "vector": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426,
+            "vector": 0.0163934426
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 7.047515392303467,
+          "post_rerank_rank": 1,
+          "page": 3,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "經營資料 / 於二零二五年 | 於二零二四年 | 於二零二五年 / 十二月三十一日 | 十二月三十一日 | 同比變動 | 九月三十日 | 環比變動 / （百萬計，另有指明者除外） / 微信及WeChat的合併月活躍賬戶數 | 1,418 | 1,385 | 2% | 1,414 | 0.3% / QQ的移動終端月活躍賬戶數 | 508 | 524 | -3% | 517 | -2% / 收費增值服務訂閱會員數# | 267 | 262 | 2% | 265 |",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2026_interim_results:p003:c001",
+          "rrf_score": 0.0314980159,
+          "rank_by_source": {
+            "keyword": 4,
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625,
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 3,
+          "rerank_score": 3.0240180492401123,
+          "post_rerank_rank": 2,
+          "page": 3,
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "text_preview": "OPERATING INFORMATION / As at | As at | Year- | As at | Quarter- / 30 June | 30 June | on-year | 31 March | on-quarter / 2026 | 2025 | change | 2026 | change / (in millions, unless specified) / Combined MAU of Weixin / and WeChat | ",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c004",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "keyword": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159
+          },
+          "pre_rerank_rank": 4,
+          "rerank_score": -1.6234461069107056,
+          "post_rerank_rank": 3,
+          "page": 7,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 營銷服務業務截至二零二五年十二月三十一日止年度的收入同比增長19% 至人民幣1,450 億元，主要得益於廣告單價及廣告曝光量增長。廣告單價受益於AI驅動的廣告精準定向、廣告主使用AI 製作更多廣告，以及閉環廣告（用戶點擊後可直達小程序、微信小店或小遊戲等原生交易場景）的佔比持續提升。曝光量增長主要得益於用戶對包括視頻號及微信搜一搜在內的產品參與度增加，以及廣告加載率的小幅提升。年內大多數主要行業的廣告主投放均有所增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2026_interim_results:p047:c014",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": -1.6273657083511353,
+          "post_rerank_rank": 4,
+          "page": 47,
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "text_preview": "“DAU” daily active user accounts",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2026_interim_results:p003:c002",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": -2.876243829727173,
+          "post_rerank_rank": 5,
+          "page": 3,
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "text_preview": "# Average daily number of subscriptions during the quarter",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p004:c007",
+          "rrf_score": 0.0322580645,
+          "rank_by_source": {
+            "keyword": 2,
+            "vector": 2
+          },
+          "contribution_by_source": {
+            "keyword": 0.0161290323,
+            "vector": 0.0161290323
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": -3.1287591457366943,
+          "post_rerank_rank": 6,
+          "page": 4,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "‧ 我們提升微信的交易體驗和內容生態，推動微信小店、小遊戲及其他內容小程序的用戶參與度同比快速增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p005:c003",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "keyword": 5
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154
+          },
+          "pre_rerank_rank": 6,
+          "rerank_score": -3.8298277854919434,
+          "post_rerank_rank": 7,
+          "page": 5,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "‧ 我們通過引進頂尖AI 人才升級了團隊，建立了系統化提升基礎模型智能水平的流程，並在元寶及微信等服務中部署了新的AI 能力。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        }
+      ],
+      "final_top5": [
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p003:c002",
+          "rrf_score": 0.0327868852,
+          "rank_by_source": {
+            "keyword": 1,
+            "vector": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426,
+            "vector": 0.0163934426
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 7.047515392303467,
+          "post_rerank_rank": 1,
+          "page": 3,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "經營資料 / 於二零二五年 | 於二零二四年 | 於二零二五年 / 十二月三十一日 | 十二月三十一日 | 同比變動 | 九月三十日 | 環比變動 / （百萬計，另有指明者除外） / 微信及WeChat的合併月活躍賬戶數 | 1,418 | 1,385 | 2% | 1,414 | 0.3% / QQ的移動終端月活躍賬戶數 | 508 | 524 | -3% | 517 | -2% / 收費增值服務訂閱會員數# | 267 | 262 | 2% | 265 |",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2026_interim_results:p003:c001",
+          "rrf_score": 0.0314980159,
+          "rank_by_source": {
+            "keyword": 4,
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625,
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 3,
+          "rerank_score": 3.0240180492401123,
+          "post_rerank_rank": 2,
+          "page": 3,
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "text_preview": "OPERATING INFORMATION / As at | As at | Year- | As at | Quarter- / 30 June | 30 June | on-year | 31 March | on-quarter / 2026 | 2025 | change | 2026 | change / (in millions, unless specified) / Combined MAU of Weixin / and WeChat | ",
+          "in_top5_keyword": true,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c004",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "keyword": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159
+          },
+          "pre_rerank_rank": 4,
+          "rerank_score": -1.6234461069107056,
+          "post_rerank_rank": 3,
+          "page": 7,
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "text_preview": "－ 營銷服務業務截至二零二五年十二月三十一日止年度的收入同比增長19% 至人民幣1,450 億元，主要得益於廣告單價及廣告曝光量增長。廣告單價受益於AI驅動的廣告精準定向、廣告主使用AI 製作更多廣告，以及閉環廣告（用戶點擊後可直達小程序、微信小店或小遊戲等原生交易場景）的佔比持續提升。曝光量增長主要得益於用戶對包括視頻號及微信搜一搜在內的產品參與度增加，以及廣告加載率的小幅提升。年內大多數主要行業的廣告主投放均有所增長。",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tencent_hk00700_2026_interim_results:p047:c014",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": -1.6273657083511353,
+          "post_rerank_rank": 4,
+          "page": 47,
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "text_preview": "“DAU” daily active user accounts",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tencent_hk00700_2026_interim_results:p003:c002",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": -2.876243829727173,
+          "post_rerank_rank": 5,
+          "page": 3,
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "text_preview": "# Average daily number of subscriptions during the quarter",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        }
+      ]
+    },
+    {
+      "question_id": "D22-Q5",
+      "question": "腾讯音乐娱乐集团截至 2025 年 12 月 31 日止年度的收入是多少？",
+      "gold_document_id": "tme_hk01698_2025_annual_results",
+      "gold_evidence_pages": [
+        3,
+        13
+      ],
+      "candidate_union_count": 10,
+      "gold_page_ranks": {
+        "keyword_top5": [
+          1
+        ],
+        "vector_top5": [],
+        "rrf_before_rerank": [
+          2
+        ],
+        "cross_encoder_after_rerank": [
+          1
+        ]
+      },
+      "fusion_candidates": [
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p013:c001",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "keyword": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": 7.788793087005615,
+          "post_rerank_rank": 1,
+          "page": 13,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "騰訊音樂娛樂集團 / 合併損益表 / 截至12月31日止三個月 截至12月31日止年度 / 2024 | 2025 | 2024 | 2025 / 人民幣 | 人民幣 | 美元 | 人民幣 | 人民幣 | 美元 / 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 / （百萬元，每股數據除外） （百萬元，每股數據除外） / 收入 / 在線音樂服務收入 | 5,831 | 7,099 | 1,015 | 21,742 | 26,726 | ",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p008:c006",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 7.6866960525512695,
+          "post_rerank_rank": 2,
+          "page": 8,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "2025年全年財務業績回顧 / 總收入為人民幣329.0億元（47.1億美元），相比2024年的人民幣284.0億元增長人民幣45.0億元，或同比增長15.8%。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p002:c002",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 9,
+          "rerank_score": 7.314570903778076,
+          "post_rerank_rank": 3,
+          "page": 2,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "截至2025年12月31日止第四季度及全年的未經審計財務業績。 / 2025年第四季度財務亮點 / ‧ 總收入為人民幣86.4億元（12.4億美元），同比增長15.9%，主要得益於在線音樂服務收入的同比強勁增長。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p015:c001",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "keyword": 5
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154
+          },
+          "pre_rerank_rank": 10,
+          "rerank_score": 5.99663782119751,
+          "post_rerank_rank": 4,
+          "page": 15,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "騰訊音樂娛樂集團 / 未經審計非國際財務報告準則財務計量 / 截至12月31日止三個月 截至12月31日止年度 / 2024 | 2025 | 2024 | 2025 / 人民幣 | 人民幣 | 美元 | 人民幣 | 人民幣 | 美元 / 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 / （百萬元，每股數據除外） （百萬元，每股數據除外） / 期內利潤╱年內利潤 | 2,076 | 2,286 | 327 | 7,109 | 11",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p007:c001",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": 5.9357194900512695,
+          "post_rerank_rank": 5,
+          "page": 7,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "2025年第四季度財務業績回顧 / 總收入為人民幣86.4億元（12.4億美元），相比2024年同期的人民幣74.6億元增長人民幣11.8億元，或同比增長15.9%。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p019:c001",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "keyword": 3
+          },
+          "contribution_by_source": {
+            "keyword": 0.0158730159
+          },
+          "pre_rerank_rank": 6,
+          "rerank_score": 5.844442844390869,
+          "post_rerank_rank": 6,
+          "page": 19,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "騰訊音樂娛樂集團 / 簡明合併現金流量表 / 截至12月31日止三個月 截至12月31日止年度 / 2024 | 2025 | 2024 | 2025 / 人民幣 | 人民幣 | 美元 | 人民幣 | 人民幣 | 美元 / 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 / （百萬元） | （百萬元） / 經營活動現金流入淨額 | 2,480 | 2,391 | 342 | 10,275 | 10,231 | 1,463 / 投資活動現",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p002:c003",
+          "rrf_score": 0.0161290323,
+          "rank_by_source": {
+            "vector": 2
+          },
+          "contribution_by_source": {
+            "vector": 0.0161290323
+          },
+          "pre_rerank_rank": 3,
+          "rerank_score": 5.3343281745910645,
+          "post_rerank_rank": 7,
+          "page": 2,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "‧ 在線音樂服務收入同比增長21.7%至人民幣71.0億元（10.2億美元）。在線音樂訂閱收入同比增長13.2%至人民幣45.6億元（6.53億美元）。在線音樂非訂閱收入同比增長40.8%至人民幣25.4億元（3.63億美元）。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p016:c001",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "keyword": 4
+          },
+          "contribution_by_source": {
+            "keyword": 0.015625
+          },
+          "pre_rerank_rank": 8,
+          "rerank_score": 5.08765983581543,
+          "post_rerank_rank": 8,
+          "page": 16,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "截至12月31日止三個月 截至12月31日止年度 / 2024 | 2025 | 2024 | 2025 / 人民幣 | 人民幣 | 美元 | 人民幣 | 人民幣 | 美元 / 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 / （百萬元，每股數據除外） （百萬元，每股數據除外） / 用於計算A類和B類普通股 / 每股盈利的股數 / 基本 | 3,075,189,032 | 3,079,832,739 | 3,079,832,739",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p002:c005",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "vector": 1
+          },
+          "contribution_by_source": {
+            "vector": 0.0163934426
+          },
+          "pre_rerank_rank": 1,
+          "rerank_score": 4.232985019683838,
+          "post_rerank_rank": 9,
+          "page": 2,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "‧ 每股美國存託股份的攤薄盈利為人民幣1.41元（0.20美元），高於2024年同期的人民幣1.26元。非國際財務報告準則每股美國存託股份的攤薄盈利為人民幣1.60元（0.23美元），高於2024年同期的人民幣1.47元。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p014:c001",
+          "rrf_score": 0.0161290323,
+          "rank_by_source": {
+            "keyword": 2
+          },
+          "contribution_by_source": {
+            "keyword": 0.0161290323
+          },
+          "pre_rerank_rank": 4,
+          "rerank_score": 3.0715339183807373,
+          "post_rerank_rank": 10,
+          "page": 14,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "截至12月31日止三個月 截至12月31日止年度 / 2024 | 2025 | 2024 | 2025 / 人民幣 | 人民幣 | 美元 | 人民幣 | 人民幣 | 美元 / 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 / （百萬元，每股數據除外） （百萬元，每股數據除外） / 以下各項應佔： / 本公司權益持有人 | 1,957 | 2,203 | 315 | 6,644 | 11,056 | 1,581 / 少數股東權益 ",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        }
+      ],
+      "final_top5": [
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p013:c001",
+          "rrf_score": 0.0163934426,
+          "rank_by_source": {
+            "keyword": 1
+          },
+          "contribution_by_source": {
+            "keyword": 0.0163934426
+          },
+          "pre_rerank_rank": 2,
+          "rerank_score": 7.788793087005615,
+          "post_rerank_rank": 1,
+          "page": 13,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "騰訊音樂娛樂集團 / 合併損益表 / 截至12月31日止三個月 截至12月31日止年度 / 2024 | 2025 | 2024 | 2025 / 人民幣 | 人民幣 | 美元 | 人民幣 | 人民幣 | 美元 / 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 / （百萬元，每股數據除外） （百萬元，每股數據除外） / 收入 / 在線音樂服務收入 | 5,831 | 7,099 | 1,015 | 21,742 | 26,726 | ",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p008:c006",
+          "rrf_score": 0.0158730159,
+          "rank_by_source": {
+            "vector": 3
+          },
+          "contribution_by_source": {
+            "vector": 0.0158730159
+          },
+          "pre_rerank_rank": 5,
+          "rerank_score": 7.6866960525512695,
+          "post_rerank_rank": 2,
+          "page": 8,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "2025年全年財務業績回顧 / 總收入為人民幣329.0億元（47.1億美元），相比2024年的人民幣284.0億元增長人民幣45.0億元，或同比增長15.8%。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p002:c002",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "vector": 5
+          },
+          "contribution_by_source": {
+            "vector": 0.0153846154
+          },
+          "pre_rerank_rank": 9,
+          "rerank_score": 7.314570903778076,
+          "post_rerank_rank": 3,
+          "page": 2,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "截至2025年12月31日止第四季度及全年的未經審計財務業績。 / 2025年第四季度財務亮點 / ‧ 總收入為人民幣86.4億元（12.4億美元），同比增長15.9%，主要得益於在線音樂服務收入的同比強勁增長。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p015:c001",
+          "rrf_score": 0.0153846154,
+          "rank_by_source": {
+            "keyword": 5
+          },
+          "contribution_by_source": {
+            "keyword": 0.0153846154
+          },
+          "pre_rerank_rank": 10,
+          "rerank_score": 5.99663782119751,
+          "post_rerank_rank": 4,
+          "page": 15,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "騰訊音樂娛樂集團 / 未經審計非國際財務報告準則財務計量 / 截至12月31日止三個月 截至12月31日止年度 / 2024 | 2025 | 2024 | 2025 / 人民幣 | 人民幣 | 美元 | 人民幣 | 人民幣 | 美元 / 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 | 未經審計 / （百萬元，每股數據除外） （百萬元，每股數據除外） / 期內利潤╱年內利潤 | 2,076 | 2,286 | 327 | 7,109 | 11",
+          "in_top5_keyword": true,
+          "in_top5_vector": false
+        },
+        {
+          "chunk_id": "tme_hk01698_2025_annual_results:p007:c001",
+          "rrf_score": 0.015625,
+          "rank_by_source": {
+            "vector": 4
+          },
+          "contribution_by_source": {
+            "vector": 0.015625
+          },
+          "pre_rerank_rank": 7,
+          "rerank_score": 5.9357194900512695,
+          "post_rerank_rank": 5,
+          "page": 7,
+          "document_id": "tme_hk01698_2025_annual_results",
+          "text_preview": "2025年第四季度財務業績回顧 / 總收入為人民幣86.4億元（12.4億美元），相比2024年同期的人民幣74.6億元增長人民幣11.8億元，或同比增長15.9%。",
+          "in_top5_keyword": false,
+          "in_top5_vector": true
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,8 @@ class RunResult:
 
 
 def run_agent(model, question: str, cutoff: str, max_steps: int = 5, timeout_seconds: float = 30,
-              max_retries: int = 1, tool_schemas=None) -> RunResult:
+              max_retries: int = 1, tool_schemas=None,
+              retrieval_mode: str = "hybrid_rerank") -> RunResult:
     """Run a bounded read-only agent; timed-out in-flight calls may finish in background."""
     if max_steps < 0 or timeout_seconds <= 0 or max_retries < 0:
         raise ValueError("max_steps and max_retries must be nonnegative and timeout_seconds positive")
@@ -63,7 +64,9 @@ def run_agent(model, question: str, cutoff: str, max_steps: int = 5, timeout_sec
                     for attempt in range(max_retries + 1):
                         attempts = attempt + 1
                         try:
-                            result = call_with_deadline(execute_read_only_tool, name, arguments, cutoff)
+                            result = call_with_deadline(
+                                execute_read_only_tool, name, arguments, cutoff, retrieval_mode
+                            )
                             break
                         except (ConnectionError, OSError) as exc:
                             logger.warning("tool error id=%s type=%s attempt=%d", call_id, type(exc).__name__, attempts)
@@ -84,7 +87,7 @@ def run_agent(model, question: str, cutoff: str, max_steps: int = 5, timeout_sec
         executor.shutdown(wait=False, cancel_futures=True)
 
 
-def run_tool_round(model, question: str, cutoff: str):
+def run_tool_round(model, question: str, cutoff: str, retrieval_mode: str = "hybrid_rerank"):
     """Run exactly one tool call; model implements complete(messages, tools)."""
     messages = [{"role": "user", "content": question}]
     assistant = model.complete(messages, TOOL_SCHEMAS)
@@ -96,7 +99,7 @@ def run_tool_round(model, question: str, cutoff: str):
     name = call["function"]["name"]
     arguments = json.loads(call["function"]["arguments"])
     logger.info("tool requested id=%s name=%s", call_id, name)
-    result = execute_read_only_tool(name, arguments, cutoff)
+    result = execute_read_only_tool(name, arguments, cutoff, retrieval_mode)
     logger.info("tool completed id=%s name=%s rows=%d", call_id, name, len(result))
     messages.append(assistant)
     messages.append({

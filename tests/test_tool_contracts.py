@@ -26,5 +26,7 @@ def test_invalid_calls_are_rejected(name, arguments, cutoff):
 
 
 def test_schemas_are_model_facing_and_forbid_extra_fields():
-    assert {item["function"]["name"] for item in TOOL_SCHEMAS} == {"get_prices", "get_filings"}
+    assert {item["function"]["name"] for item in TOOL_SCHEMAS} == {
+        "get_prices", "get_filings", "search_filings"
+    }
     assert all(item["function"]["parameters"]["additionalProperties"] is False for item in TOOL_SCHEMAS)

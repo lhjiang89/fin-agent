@@ -83,7 +83,7 @@ token 数未换算为货币价格。每版开发集只有三轮、留出集每�
 
 ## 七、产物索引
 
-- [84 天每日计划](../DAILY_PLAN.md)
+- [84 天每日计划](../docs/learning/DAILY_PLAN.md)
 - [Day 16–17 题集说明](../evals/DAY16_17_DATASET.md)
 - [Day 18 评分器说明](../evals/DAY18_SCORING.md)
 - [Day 19 基线记录](../evals/DAY19_BASELINE.md)

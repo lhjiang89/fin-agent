@@ -1,5 +1,7 @@
 # Fin-Agent
 
+项目目录约定见 [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)，84 天学习计划见 [docs/learning/DAILY_PLAN.md](docs/learning/DAILY_PLAN.md)。
+
 Day 1 实现了股票研究 CLI 的入口。当前开发环境使用 Python 3.9.6。
 
 首次在项目根目录运行：

@@ -1,0 +1,596 @@
+{
+  "run_id": "day25_vector_baseline",
+  "created_at": "2026-11-23T07:32:48Z",
+  "as_of": "2026-11-19",
+  "allowed_symbols": [
+    "HK.00700",
+    "HK.01698"
+  ],
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "model_dimension": 384,
+  "model_max_tokens": 128,
+  "notes": [
+    "Same five frozen questions and symbol/as-of filters as Day 24.",
+    "Cosine similarity is exhaustive over the filtered candidate set; no approximate index is used.",
+    "Gold-page hit is a proxy measure based on the Day 22 document and evidence-page labels."
+  ],
+  "questions": [
+    {
+      "retrieval": "vector_retrieval.v1",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "similarity": "cosine_similarity_exact",
+      "question": "腾讯控股截至二零二五年十二月三十一日止年度的收入是多少？",
+      "filters": {
+        "as_of": "2026-11-19",
+        "symbol": "HK.00700",
+        "allowed_symbols": [
+          "HK.00700",
+          "HK.01698"
+        ],
+        "document_id": null
+      },
+      "filter_stats": {
+        "input_chunks": 772,
+        "rejected_permission": 0,
+        "rejected_symbol": 96,
+        "rejected_document_id": 0,
+        "rejected_as_of": 0,
+        "kept": 676
+      },
+      "candidate_chunks": 676,
+      "top_k": 5,
+      "embedding_cache": {
+        "path": "/Users/linhjiang/Workspace/fin-agent/.cache/day25_vector_embeddings.json",
+        "new_vectors": 0
+      },
+      "results": [
+        {
+          "rank": 1,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p026:c001",
+          "score": 0.87453,
+          "page": 26,
+          "anchor": "pdf page 26, bbox [70.9, 56.7, 524.4, 200.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "table",
+          "text_preview": "綜合全面收益表 / 截至二零二五年十二月三十一日止年度 / 截至十二月三十一日止年度 / 二零二五年 | 二零二四年 / 人民幣百萬元 | 人民幣百萬元 / 年度盈利 | 229,801 | 196,467"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p009:c007",
+          "score": 0.824705,
+          "page": 9,
+          "anchor": "pdf page 9, bbox [69.0, 543.4, 524.5, 598.8]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "所得稅開支。截至二零二五年十二月三十一日止年度的所得稅開支同比增長5% 至人民幣475 億元，主要反映經營盈利增長，部分被本年度確認的預提所得稅撥備減少所抵銷。"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c007",
+          "score": 0.818818,
+          "page": 36,
+          "anchor": "pdf page 36, bbox [93.5, 381.7, 524.4, 430.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "(c) 截至二零二五年十二月三十一日止年度，其他公允價值收益╱（虧損）淨額主要包括其他投資相關金融資產及負債的收益淨額約人民幣9.17 億元（二零二四年：虧損淨額約人民幣9.12 億元）。"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p007:c001",
+          "score": 0.807437,
+          "page": 7,
+          "anchor": "pdf page 7, bbox [69.0, 57.4, 524.5, 112.8]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "收入。截至二零二五年十二月三十一日止年度的收入同比增長14% 至人民幣7,518億元。下表載列本集團截至二零二五年及二零二四年十二月三十一日止年度按分部劃分的收入。"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c006",
+          "score": 0.804504,
+          "page": 36,
+          "anchor": "pdf page 36, bbox [93.5, 309.7, 524.4, 358.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "(b) 截至二零二五年十二月三十一日止年度，以公允價值計量且其變動計入損益的金融資產的公允價值收益淨額主要包括因若干投資公司估值變動產生的收益淨額約人民幣10.76 億元（二零二四年：人民幣29.88 億元）。"
+        }
+      ],
+      "question_id": "D22-Q1",
+      "gold_document_id": "tencent_hk00700_2025_annual_results",
+      "gold_evidence_pages": [
+        2
+      ],
+      "symbol_resolved": "HK.00700",
+      "comparison_to_keyword": {
+        "keyword_top5": [
+          "tencent_hk00700_2025_annual_results:p007:c003",
+          "tencent_hk00700_2025_annual_results:p011:c003",
+          "tencent_hk00700_2025_annual_results:p008:c001",
+          "tencent_hk00700_2025_annual_results:p025:c001",
+          "tencent_hk00700_2025_annual_results:p007:c001"
+        ],
+        "vector_top5": [
+          "tencent_hk00700_2025_annual_results:p026:c001",
+          "tencent_hk00700_2025_annual_results:p009:c007",
+          "tencent_hk00700_2025_annual_results:p036:c007",
+          "tencent_hk00700_2025_annual_results:p007:c001",
+          "tencent_hk00700_2025_annual_results:p036:c006"
+        ],
+        "top5_overlap_count": 1,
+        "gold_page_hit_in_top5_keyword": false,
+        "gold_page_hit_in_top5_vector": false,
+        "gold_page_ranks_keyword": [],
+        "gold_page_ranks_vector": []
+      }
+    },
+    {
+      "retrieval": "vector_retrieval.v1",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "similarity": "cosine_similarity_exact",
+      "question": "腾讯控股董事会建议就截至二零二五年十二月三十一日止年度派发的末期股息是每股多少？",
+      "filters": {
+        "as_of": "2026-11-19",
+        "symbol": "HK.00700",
+        "allowed_symbols": [
+          "HK.00700",
+          "HK.01698"
+        ],
+        "document_id": null
+      },
+      "filter_stats": {
+        "input_chunks": 772,
+        "rejected_permission": 0,
+        "rejected_symbol": 96,
+        "rejected_document_id": 0,
+        "rejected_as_of": 0,
+        "kept": 676
+      },
+      "candidate_chunks": 676,
+      "top_k": 5,
+      "embedding_cache": {
+        "path": "/Users/linhjiang/Workspace/fin-agent/.cache/day25_vector_embeddings.json",
+        "new_vectors": 0
+      },
+      "results": [
+        {
+          "rank": 1,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p039:c008",
+          "score": 0.881529,
+          "page": 39,
+          "anchor": "pdf page 39, bbox [88.5, 695.5, 524.5, 744.4]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "根據董事會於二零二六年三月十八日通過並須於二零二六年股東週年大會上經股東批准的一項決議案，建議派發截至二零二五年十二月三十一日止年度的末期股息每股5.30 港元（二零二四年：每股4.50 港元）。此擬派股息並未於該等綜合財務報表的應付股息中反映。"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p003:c001",
+          "score": 0.832045,
+          "page": 3,
+          "anchor": "pdf page 3, bbox [64.9, 56.7, 524.4, 174.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "股息 / 董事會建議就截至二零二五年十二月三十一日止年度派發末期股息每股5.30 港元（二零二四年：每股4.50 港元），惟須待股東在二零二六年股東週年大會上批准後，方可作實。該等建議股息預期將於二零二六年六月一日派發予於二零二六年五月二十日名列本公司股東名冊的股東。"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c006",
+          "score": 0.823428,
+          "page": 36,
+          "anchor": "pdf page 36, bbox [93.5, 309.7, 524.4, 358.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "(b) 截至二零二五年十二月三十一日止年度，以公允價值計量且其變動計入損益的金融資產的公允價值收益淨額主要包括因若干投資公司估值變動產生的收益淨額約人民幣10.76 億元（二零二四年：人民幣29.88 億元）。"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c005",
+          "score": 0.820467,
+          "page": 36,
+          "anchor": "pdf page 36, bbox [116.2, 255.7, 524.4, 286.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "－ 因若干聯營公司發行新股權而攤薄本集團所持該等聯營公司的股權權益產生的總收益淨額約為人民幣6 百萬元（二零二四年：人民幣36.59 億元）（附註8）。"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c007",
+          "score": 0.814029,
+          "page": 36,
+          "anchor": "pdf page 36, bbox [93.5, 381.7, 524.4, 430.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "(c) 截至二零二五年十二月三十一日止年度，其他公允價值收益╱（虧損）淨額主要包括其他投資相關金融資產及負債的收益淨額約人民幣9.17 億元（二零二四年：虧損淨額約人民幣9.12 億元）。"
+        }
+      ],
+      "question_id": "D22-Q2",
+      "gold_document_id": "tencent_hk00700_2025_annual_results",
+      "gold_evidence_pages": [
+        3
+      ],
+      "symbol_resolved": "HK.00700",
+      "comparison_to_keyword": {
+        "keyword_top5": [
+          "tencent_hk00700_2025_annual_results:p051:c005",
+          "tencent_hk00700_2025_annual_results:p003:c001",
+          "tencent_hk00700_2025_annual_results:p039:c008",
+          "tencent_hk00700_2025_annual_results:p051:c010",
+          "tencent_hk00700_2025_annual_results:p026:c001"
+        ],
+        "vector_top5": [
+          "tencent_hk00700_2025_annual_results:p039:c008",
+          "tencent_hk00700_2025_annual_results:p003:c001",
+          "tencent_hk00700_2025_annual_results:p036:c006",
+          "tencent_hk00700_2025_annual_results:p036:c005",
+          "tencent_hk00700_2025_annual_results:p036:c007"
+        ],
+        "top5_overlap_count": 2,
+        "gold_page_hit_in_top5_keyword": true,
+        "gold_page_hit_in_top5_vector": true,
+        "gold_page_ranks_keyword": [
+          2
+        ],
+        "gold_page_ranks_vector": [
+          2
+        ]
+      }
+    },
+    {
+      "retrieval": "vector_retrieval.v1",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "similarity": "cosine_similarity_exact",
+      "question": "腾讯控股截至二零二六年六月三十日止六个月的收入是多少？",
+      "filters": {
+        "as_of": "2026-11-19",
+        "symbol": "HK.00700",
+        "allowed_symbols": [
+          "HK.00700",
+          "HK.01698"
+        ],
+        "document_id": null
+      },
+      "filter_stats": {
+        "input_chunks": 772,
+        "rejected_permission": 0,
+        "rejected_symbol": 96,
+        "rejected_document_id": 0,
+        "rejected_as_of": 0,
+        "kept": 676
+      },
+      "candidate_chunks": 676,
+      "top_k": 5,
+      "embedding_cache": {
+        "path": "/Users/linhjiang/Workspace/fin-agent/.cache/day25_vector_embeddings.json",
+        "new_vectors": 0
+      },
+      "results": [
+        {
+          "rank": 1,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p034:c004",
+          "score": 0.743276,
+          "page": 34,
+          "anchor": "pdf page 34, bbox [93.5, 339.5, 524.4, 388.4]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "(b) 截至二零二五年十二月三十一日止年度，本集團就研發產生的開支約為人民幣857.47 億元（二零二四年：人民幣706.86 億元），其中主要包括僱員福利開支約人民幣636.20 億元（二零二四年：人民幣560.61 億元）。"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p041:c002",
+          "score": 0.733873,
+          "page": 41,
+          "anchor": "pdf page 41, bbox [93.5, 117.7, 524.4, 164.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "(c) 截至二零二五年十二月三十一日止年度，已就於聯營公司的投資作出減值撥回淨額約人民幣34.27 億元（二零二四年：減值撥備淨額約人民幣82.50 億元），該等投資中大部分的可收回金額乃使用公允價值減處置成本釐定。"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p010:c002",
+          "score": 0.727124,
+          "page": 10,
+          "anchor": "pdf page 10, bbox [70.9, 107.1, 528.4, 688.4]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "table",
+          "text_preview": "未經審核 / 截至下列日期止三個月 / 二零二五年 | 二零二四年 / 十二月三十一日 | 十二月三十一日 / （人民幣百萬元） / 收入 | 194,371 | 172,446 / 收入成本 | (86,082) | (81,793) / 毛利 | 108,289 | 90,653 / 銷售及市場推廣開支 | (12,983) | (10,285) / 一般及行政開支 | (36,283) | (31,403) / 其他收益╱（虧損）淨額 | 1,315 | 2,513 / 經"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p036:c005",
+          "score": 0.723287,
+          "page": 36,
+          "anchor": "pdf page 36, bbox [116.2, 255.7, 524.4, 286.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "－ 因若干聯營公司發行新股權而攤薄本集團所持該等聯營公司的股權權益產生的總收益淨額約為人民幣6 百萬元（二零二四年：人民幣36.59 億元）（附註8）。"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p017:c003",
+          "score": 0.722615,
+          "page": 17,
+          "anchor": "pdf page 17, bbox [69.0, 177.4, 524.4, 252.9]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "分佔聯營公司及合營公司盈利╱（虧損）淨額。我們於二零二五年第四季錄得分佔聯營公司及合營公司盈利人民幣68 億元，上季分佔盈利人民幣78 億元。二零二五年第四季的非國際財務報告準則分佔聯營公司及合營公司盈利人民幣91 億元，上季分佔盈利人民幣103 億元。"
+        }
+      ],
+      "question_id": "D22-Q3",
+      "gold_document_id": "tencent_hk00700_2026_interim_results",
+      "gold_evidence_pages": [
+        2
+      ],
+      "symbol_resolved": "HK.00700",
+      "comparison_to_keyword": {
+        "keyword_top5": [
+          "tencent_hk00700_2025_annual_results:p011:c003",
+          "tencent_hk00700_2025_annual_results:p007:c003",
+          "tencent_hk00700_2025_annual_results:p012:c001",
+          "tencent_hk00700_2025_annual_results:p016:c002",
+          "tencent_hk00700_2025_annual_results:p008:c001"
+        ],
+        "vector_top5": [
+          "tencent_hk00700_2025_annual_results:p034:c004",
+          "tencent_hk00700_2025_annual_results:p041:c002",
+          "tencent_hk00700_2025_annual_results:p010:c002",
+          "tencent_hk00700_2025_annual_results:p036:c005",
+          "tencent_hk00700_2025_annual_results:p017:c003"
+        ],
+        "top5_overlap_count": 0,
+        "gold_page_hit_in_top5_keyword": false,
+        "gold_page_hit_in_top5_vector": false,
+        "gold_page_ranks_keyword": [],
+        "gold_page_ranks_vector": []
+      }
+    },
+    {
+      "retrieval": "vector_retrieval.v1",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "similarity": "cosine_similarity_exact",
+      "question": "截至二零二六年六月三十日，腾讯控股微信及 WeChat 的合并月活跃账户数是多少？",
+      "filters": {
+        "as_of": "2026-11-19",
+        "symbol": "HK.00700",
+        "allowed_symbols": [
+          "HK.00700",
+          "HK.01698"
+        ],
+        "document_id": null
+      },
+      "filter_stats": {
+        "input_chunks": 772,
+        "rejected_permission": 0,
+        "rejected_symbol": 96,
+        "rejected_document_id": 0,
+        "rejected_as_of": 0,
+        "kept": 676
+      },
+      "candidate_chunks": 676,
+      "top_k": 5,
+      "embedding_cache": {
+        "path": "/Users/linhjiang/Workspace/fin-agent/.cache/day25_vector_embeddings.json",
+        "new_vectors": 0
+      },
+      "results": [
+        {
+          "rank": 1,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p003:c002",
+          "score": 0.793166,
+          "page": 3,
+          "anchor": "pdf page 3, bbox [70.9, 192.7, 524.4, 353.6]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "table",
+          "text_preview": "經營資料 / 於二零二五年 | 於二零二四年 | 於二零二五年 / 十二月三十一日 | 十二月三十一日 | 同比變動 | 九月三十日 | 環比變動 / （百萬計，另有指明者除外） / 微信及WeChat的合併月活躍賬戶數 | 1,418 | 1,385 | 2% | 1,414 | 0.3% / QQ的移動終端月活躍賬戶數 | 508 | 524 | -3% | 517 | -2% / 收費增值服務訂閱會員數# | 267 | 262 | 2% | 265 |"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "tencent_hk00700_2025_annual_results:p004:c007",
+          "score": 0.592244,
+          "page": 4,
+          "anchor": "pdf page 4, bbox [70.9, 417.4, 524.4, 452.8]",
+          "document_id": "tencent_hk00700_2025_annual_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "‧ 我們提升微信的交易體驗和內容生態，推動微信小店、小遊戲及其他內容小程序的用戶參與度同比快速增長。"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "tencent_hk00700_2026_interim_results:p003:c001",
+          "score": 0.57292,
+          "page": 3,
+          "anchor": "pdf page 3, bbox [70.9, 61.9, 524.4, 249.7]",
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "symbol": "HK.00700",
+          "kind": "table",
+          "text_preview": "OPERATING INFORMATION / As at | As at | Year- | As at | Quarter- / 30 June | 30 June | on-year | 31 March | on-quarter / 2026 | 2025 | change | 2026 | change / (in millions, unless specified) / Combined MAU of Weixin / and WeChat | "
+        },
+        {
+          "rank": 4,
+          "chunk_id": "tencent_hk00700_2026_interim_results:p003:c002",
+          "score": 0.553396,
+          "page": 3,
+          "anchor": "pdf page 3, bbox [70.9, 260.7, 329.0, 271.7]",
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "# Average daily number of subscriptions during the quarter"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "tencent_hk00700_2026_interim_results:p047:c014",
+          "score": 0.552108,
+          "page": 47,
+          "anchor": "pdf page 47, bbox [70.9, 701.7, 352.7, 715.7]",
+          "document_id": "tencent_hk00700_2026_interim_results",
+          "symbol": "HK.00700",
+          "kind": "paragraph",
+          "text_preview": "“DAU” daily active user accounts"
+        }
+      ],
+      "question_id": "D22-Q4",
+      "gold_document_id": "tencent_hk00700_2026_interim_results",
+      "gold_evidence_pages": [
+        3
+      ],
+      "symbol_resolved": "HK.00700",
+      "comparison_to_keyword": {
+        "keyword_top5": [
+          "tencent_hk00700_2025_annual_results:p003:c002",
+          "tencent_hk00700_2025_annual_results:p004:c007",
+          "tencent_hk00700_2025_annual_results:p007:c004",
+          "tencent_hk00700_2026_interim_results:p003:c001",
+          "tencent_hk00700_2025_annual_results:p005:c003"
+        ],
+        "vector_top5": [
+          "tencent_hk00700_2025_annual_results:p003:c002",
+          "tencent_hk00700_2025_annual_results:p004:c007",
+          "tencent_hk00700_2026_interim_results:p003:c001",
+          "tencent_hk00700_2026_interim_results:p003:c002",
+          "tencent_hk00700_2026_interim_results:p047:c014"
+        ],
+        "top5_overlap_count": 3,
+        "gold_page_hit_in_top5_keyword": true,
+        "gold_page_hit_in_top5_vector": true,
+        "gold_page_ranks_keyword": [
+          4
+        ],
+        "gold_page_ranks_vector": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "retrieval": "vector_retrieval.v1",
+      "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "similarity": "cosine_similarity_exact",
+      "question": "腾讯音乐娱乐集团截至 2025 年 12 月 31 日止年度的收入是多少？",
+      "filters": {
+        "as_of": "2026-11-19",
+        "symbol": "HK.01698",
+        "allowed_symbols": [
+          "HK.00700",
+          "HK.01698"
+        ],
+        "document_id": null
+      },
+      "filter_stats": {
+        "input_chunks": 772,
+        "rejected_permission": 0,
+        "rejected_symbol": 676,
+        "rejected_document_id": 0,
+        "rejected_as_of": 0,
+        "kept": 96
+      },
+      "candidate_chunks": 96,
+      "top_k": 5,
+      "embedding_cache": {
+        "path": "/Users/linhjiang/Workspace/fin-agent/.cache/day25_vector_embeddings.json",
+        "new_vectors": 0
+      },
+      "results": [
+        {
+          "rank": 1,
+          "chunk_id": "tme_hk01698_2025_annual_results:p002:c005",
+          "score": 0.828291,
+          "page": 2,
+          "anchor": "pdf page 2, bbox [28.3, 386.4, 566.8, 435.9]",
+          "document_id": "tme_hk01698_2025_annual_results",
+          "symbol": "HK.01698",
+          "kind": "paragraph",
+          "text_preview": "‧ 每股美國存託股份的攤薄盈利為人民幣1.41元（0.20美元），高於2024年同期的人民幣1.26元。非國際財務報告準則每股美國存託股份的攤薄盈利為人民幣1.60元（0.23美元），高於2024年同期的人民幣1.47元。"
+        },
+        {
+          "rank": 2,
+          "chunk_id": "tme_hk01698_2025_annual_results:p002:c003",
+          "score": 0.818042,
+          "page": 2,
+          "anchor": "pdf page 2, bbox [28.2, 258.5, 566.8, 307.9]",
+          "document_id": "tme_hk01698_2025_annual_results",
+          "symbol": "HK.01698",
+          "kind": "paragraph",
+          "text_preview": "‧ 在線音樂服務收入同比增長21.7%至人民幣71.0億元（10.2億美元）。在線音樂訂閱收入同比增長13.2%至人民幣45.6億元（6.53億美元）。在線音樂非訂閱收入同比增長40.8%至人民幣25.4億元（3.63億美元）。"
+        },
+        {
+          "rank": 3,
+          "chunk_id": "tme_hk01698_2025_annual_results:p008:c006",
+          "score": 0.813297,
+          "page": 8,
+          "anchor": "pdf page 8, bbox [28.0, 386.5, 566.5, 451.9]",
+          "document_id": "tme_hk01698_2025_annual_results",
+          "symbol": "HK.01698",
+          "kind": "paragraph",
+          "text_preview": "2025年全年財務業績回顧 / 總收入為人民幣329.0億元（47.1億美元），相比2024年的人民幣284.0億元增長人民幣45.0億元，或同比增長15.8%。"
+        },
+        {
+          "rank": 4,
+          "chunk_id": "tme_hk01698_2025_annual_results:p007:c001",
+          "score": 0.81178,
+          "page": 7,
+          "anchor": "pdf page 7, bbox [28.3, 82.4, 566.9, 147.9]",
+          "document_id": "tme_hk01698_2025_annual_results",
+          "symbol": "HK.01698",
+          "kind": "paragraph",
+          "text_preview": "2025年第四季度財務業績回顧 / 總收入為人民幣86.4億元（12.4億美元），相比2024年同期的人民幣74.6億元增長人民幣11.8億元，或同比增長15.9%。"
+        },
+        {
+          "rank": 5,
+          "chunk_id": "tme_hk01698_2025_annual_results:p002:c002",
+          "score": 0.807049,
+          "page": 2,
+          "anchor": "pdf page 2, bbox [28.3, 146.7, 566.8, 243.9]",
+          "document_id": "tme_hk01698_2025_annual_results",
+          "symbol": "HK.01698",
+          "kind": "paragraph",
+          "text_preview": "截至2025年12月31日止第四季度及全年的未經審計財務業績。 / 2025年第四季度財務亮點 / ‧ 總收入為人民幣86.4億元（12.4億美元），同比增長15.9%，主要得益於在線音樂服務收入的同比強勁增長。"
+        }
+      ],
+      "question_id": "D22-Q5",
+      "gold_document_id": "tme_hk01698_2025_annual_results",
+      "gold_evidence_pages": [
+        3,
+        13
+      ],
+      "symbol_resolved": "HK.01698",
+      "comparison_to_keyword": {
+        "keyword_top5": [
+          "tme_hk01698_2025_annual_results:p013:c001",
+          "tme_hk01698_2025_annual_results:p014:c001",
+          "tme_hk01698_2025_annual_results:p019:c001",
+          "tme_hk01698_2025_annual_results:p016:c001",
+          "tme_hk01698_2025_annual_results:p015:c001"
+        ],
+        "vector_top5": [
+          "tme_hk01698_2025_annual_results:p002:c005",
+          "tme_hk01698_2025_annual_results:p002:c003",
+          "tme_hk01698_2025_annual_results:p008:c006",
+          "tme_hk01698_2025_annual_results:p007:c001",
+          "tme_hk01698_2025_annual_results:p002:c002"
+        ],
+        "top5_overlap_count": 0,
+        "gold_page_hit_in_top5_keyword": true,
+        "gold_page_hit_in_top5_vector": false,
+        "gold_page_ranks_keyword": [
+          1
+        ],
+        "gold_page_ranks_vector": []
+      }
+    }
+  ]
+}

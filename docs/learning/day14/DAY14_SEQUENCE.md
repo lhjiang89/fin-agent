@@ -60,6 +60,6 @@ sequenceDiagram
 
 上图是正常流程的概览。参数错误会作为工具错误消息返回模型，连接类错误按重试预算处理，达到上限或总超时会结束运行。超时无法强制终止已在后台运行的线程。公告搜索可能不完整，返回的发布时间目前只有日期精度；当天日线可能尚未收盘。
 
-对照代码：[CLI 入口](scripts/run_agent.py)、[DeepSeek 适配器](fin_agent/deepseek_agent.py)、[手写循环](fin_agent/tool_round.py)、[工具契约](fin_agent/tool_contracts.py)、[Futu 查询](fin_agent/tools.py)。
+对照代码：[CLI 入口](../../../scripts/run_agent.py)、[DeepSeek 适配器](../../../fin_agent/deepseek_agent.py)、[手写循环](../../../fin_agent/tool_round.py)、[工具契约](../../../fin_agent/tool_contracts.py)、[Futu 查询](../../../fin_agent/tools.py)。
 
 任务 2 的真实轨迹复盘见 [DAY14_TRACE_ANALYSIS.md](DAY14_TRACE_ANALYSIS.md)。

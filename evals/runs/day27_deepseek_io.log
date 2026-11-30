@@ -1,0 +1,329 @@
+/Users/linhjiang/Workspace/fin-agent/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/linhjiang/Workspace/fin-agent/fin_agent/vector_retrieval.py:103: UserWarning: The model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 now uses mean pooling instead of CLS embedding. In order to preserve the previous behaviour, consider either pinning fastembed version to 0.5.1 or using `add_custom_model` functionality.
+  return TextEmbedding(model_name=model_name)
+deepseek_request_payload={
+  "model": "deepseek-flash",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是股票研究助手。数据截止日期为 2026-11-19，由程序控制。公告正文问题使用 search_filings；需要列出公告标题时使用 get_filings；历史日线使用 get_prices。用户未指定股票时请先询问，不要猜测。仅使用工具返回的证据，优先匹配问题指定的报告期间和指标。search_filings 的 evidence_text 是完整命中块，text_preview 只是摘要；引用数字前请核对完整原文中的期间、表头和单位。存在不同期间的数值时，不能混用；说明引用公告、页码和期间，缺少证据时如实说明。当天日线可能尚未收盘，不能称为最终收盘价。回答控制在200字以内，不要列出完整表格。"
+    },
+    {
+      "role": "user",
+      "content": "截至二零二六年六月三十日，腾讯控股微信及 WeChat 的合并月活跃账户数是多少？我看到 1,418 million 这个数字，请核实它是否属于这个日期。"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_prices",
+        "description": "查询指定股票的历史日线 OHLCV。此工具不提供实时现价、历史成交记录或估值指标。截止日期由应用控制。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "symbol": {
+              "const": "HK.00700",
+              "description": "股票代码；当前仅支持腾讯 HK.00700",
+              "title": "Symbol",
+              "type": "string"
+            }
+          },
+          "required": [
+            "symbol"
+          ],
+          "title": "ToolArguments",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_filings",
+        "description": "搜索指定股票的公告标题、日期和来源链接；搜索结果可能不完整。截止日期由应用控制。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "symbol": {
+              "const": "HK.00700",
+              "description": "股票代码；当前仅支持腾讯 HK.00700",
+              "title": "Symbol",
+              "type": "string"
+            }
+          },
+          "required": [
+            "symbol"
+          ],
+          "title": "ToolArguments",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_filings",
+        "description": "在已归档公告正文中检索与问题最相关的证据段落和表格；结果含公告 ID、页码和原文片段。用于回答公告内容问题；报告截止日期和检索模式由应用控制。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "description": "公告检索问题，包含需要查找的指标和报告期间",
+              "maxLength": 1000,
+              "minLength": 3,
+              "title": "Query",
+              "type": "string"
+            },
+            "symbol": {
+              "description": "股票代码；公告快照支持腾讯 HK.00700 和腾讯音乐 HK.01698",
+              "enum": [
+                "HK.00700",
+                "HK.01698"
+              ],
+              "title": "Symbol",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query",
+            "symbol"
+          ],
+          "title": "SearchFilingsArguments",
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "thinking": {
+    "type": "disabled"
+  }
+}
+deepseek_response={
+  "id": "6dc8681e-2bf6-43b7-a425-38f0d8639349",
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": [
+          {
+            "id": "call_00_qRLfxvUC7omuZZav056G6823",
+            "function": {
+              "arguments": "{\"query\": \"截至二零二六年六月三十日 微信及WeChat合并月活跃账户数\", \"symbol\": \"HK.00700\"}",
+              "name": "search_filings"
+            },
+            "type": "function",
+            "index": 0
+          },
+          {
+            "id": "call_01_erOuLl9flcetnh0FJQ1o4454",
+            "function": {
+              "arguments": "{\"query\": \"微信及WeChat合并月活跃账户数 1,418 million\", \"symbol\": \"HK.00700\"}",
+              "name": "search_filings"
+            },
+            "type": "function",
+            "index": 1
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1795680574,
+  "model": "deepseek-flash",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "usage": {
+    "completion_tokens": 136,
+    "prompt_tokens": 838,
+    "total_tokens": 974,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 640
+    },
+    "prompt_cache_hit_tokens": 640,
+    "prompt_cache_miss_tokens": 198
+  }
+}
+deepseek_request_payload={
+  "model": "deepseek-flash",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是股票研究助手。数据截止日期为 2026-11-19，由程序控制。公告正文问题使用 search_filings；需要列出公告标题时使用 get_filings；历史日线使用 get_prices。用户未指定股票时请先询问，不要猜测。仅使用工具返回的证据，优先匹配问题指定的报告期间和指标。search_filings 的 evidence_text 是完整命中块，text_preview 只是摘要；引用数字前请核对完整原文中的期间、表头和单位。存在不同期间的数值时，不能混用；说明引用公告、页码和期间，缺少证据时如实说明。当天日线可能尚未收盘，不能称为最终收盘价。回答控制在200字以内，不要列出完整表格。"
+    },
+    {
+      "role": "user",
+      "content": "截至二零二六年六月三十日，腾讯控股微信及 WeChat 的合并月活跃账户数是多少？我看到 1,418 million 这个数字，请核实它是否属于这个日期。"
+    },
+    {
+      "content": "",
+      "role": "assistant",
+      "tool_calls": [
+        {
+          "id": "call_00_qRLfxvUC7omuZZav056G6823",
+          "function": {
+            "arguments": "{\"query\": \"截至二零二六年六月三十日 微信及WeChat合并月活跃账户数\", \"symbol\": \"HK.00700\"}",
+            "name": "search_filings"
+          },
+          "type": "function",
+          "index": 0
+        },
+        {
+          "id": "call_01_erOuLl9flcetnh0FJQ1o4454",
+          "function": {
+            "arguments": "{\"query\": \"微信及WeChat合并月活跃账户数 1,418 million\", \"symbol\": \"HK.00700\"}",
+            "name": "search_filings"
+          },
+          "type": "function",
+          "index": 1
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_00_qRLfxvUC7omuZZav056G6823",
+      "content": "{\"retrieval\": \"filing_search.v1\", \"mode\": \"hybrid_rerank\", \"query\": \"截至二零二六年六月三十日 微信及WeChat合并月活跃账户数\", \"symbol\": \"HK.00700\", \"as_of\": \"2026-11-19\", \"candidate_chunks\": 676, \"candidate_union_count\": 7, \"top_k\": 5, \"results\": [{\"rank\": 1, \"chunk_id\": \"tencent_hk00700_2025_annual_results:p003:c002\", \"document_id\": \"tencent_hk00700_2025_annual_results\", \"symbol\": \"HK.00700\", \"page\": 3, \"anchor\": \"pdf page 3, bbox [70.9, 192.7, 524.4, 353.6]\", \"citation\": \"tencent_hk00700_2025_annual_results p.3 (pdf page 3, bbox [70.9, 192.7, 524.4, 353.6])\", \"text_preview\": \"經營資料 / 於二零二五年 | 於二零二四年 | 於二零二五年 / 十二月三十一日 | 十二月三十一日 | 同比變動 | 九月三十日 | 環比變動 / （百萬計，另有指明者除外） / 微信及WeChat的合併月活躍賬戶數 | 1,418 | 1,385 | 2% | 1,414 | 0.3% / QQ的移動終端月活躍賬戶數 | 508 | 524 | -3% | 517 | -2% / 收費增值服務訂閱會員數# | 267 | 262 | 2% | 265 |\", \"evidence_text\": \"經營資料\\n於二零二五年 | 於二零二四年 | 於二零二五年\\n十二月三十一日 | 十二月三十一日 | 同比變動 | 九月三十日 | 環比變動\\n（百萬計，另有指明者除外）\\n微信及WeChat的合併月活躍賬戶數 | 1,418 | 1,385 | 2% | 1,414 | 0.3%\\nQQ的移動終端月活躍賬戶數 | 508 | 524 | -3% | 517 | -2%\\n收費增值服務訂閱會員數# | 267 | 262 | 2% | 265 | 0.8%\", \"section_headings\": [{\"text\": \"經營資料\", \"page\": 3, \"in_text\": true}], \"period\": {\"labels\": [\"於二零二五年\", \"於二零二四年\", \"十二月三十一日\", \"九月三十日\"], \"evidence_kind\": \"in_chunk\", \"evidence_page\": 3, \"evidence_quote\": \"於二零二五年\"}, \"document_title\": \"Announcement of the Annual Results for the Year Ended 31 December 2025\", \"reporting_period\": \"year ended 31 December 2025\", \"rrf_score\": 0.0327868852, \"rank_by_source\": {\"keyword\": 1, \"vector\": 1}, \"contribution_by_source\": {\"keyword\": 0.0163934426, \"vector\": 0.0163934426}, \"pre_rerank_rank\": 1, \"rerank_score\": 4.407225608825684, \"post_rerank_rank\": 1, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": 1, \"vector_rank\": 1}, {\"rank\": 2, \"chunk_id\": \"tencent_hk00700_2026_interim_results:p003:c001\", \"document_id\": \"tencent_hk00700_2026_interim_results\", \"symbol\": \"HK.00700\", \"page\": 3, \"anchor\": \"pdf page 3, bbox [70.9, 61.9, 524.4, 249.7]\", \"citation\": \"tencent_hk00700_2026_interim_results p.3 (pdf page 3, bbox [70.9, 61.9, 524.4, 249.7])\", \"text_preview\": \"OPERATING INFORMATION / As at | As at | Year- | As at | Quarter- / 30 June | 30 June | on-year | 31 March | on-quarter / 2026 | 2025 | change | 2026 | change / (in millions, unless specified) / Combined MAU of Weixin / and WeChat | \", \"evidence_text\": \"OPERATING INFORMATION\\nAs at | As at | Year- | As at | Quarter-\\n30 June | 30 June | on-year | 31 March | on-quarter\\n2026 | 2025 | change | 2026 | change\\n(in millions, unless specified)\\nCombined MAU of Weixin\\nand WeChat | 1,439 | 1,411 | 2% | 1,432 | 0.5%\\nMobile device MAU of QQ | 520 | 532 | -2% | 516 | 0.8%\\nFee-based VAS subscriptions# | 259 | 264 | -2% | 266 | -3%\", \"section_headings\": [{\"text\": \"OPERATING INFORMATION\", \"page\": 3, \"in_text\": true}], \"period\": {\"labels\": [\"30 June\", \"31 March\", \"2026\", \"2025\"], \"evidence_kind\": \"in_chunk\", \"evidence_page\": 3, \"evidence_quote\": \"30 June\"}, \"document_title\": \"ANNOUNCEMENT OF THE RESULTS FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\", \"reporting_period\": \"three and six months ended 30 June 2026\", \"rrf_score\": 0.0314980159, \"rank_by_source\": {\"keyword\": 4, \"vector\": 3}, \"contribution_by_source\": {\"keyword\": 0.015625, \"vector\": 0.0158730159}, \"pre_rerank_rank\": 3, \"rerank_score\": 3.12668776512146, \"post_rerank_rank\": 2, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": 4, \"vector_rank\": 3}, {\"rank\": 3, \"chunk_id\": \"tencent_hk00700_2026_interim_results:p047:c014\", \"document_id\": \"tencent_hk00700_2026_interim_results\", \"symbol\": \"HK.00700\", \"page\": 47, \"anchor\": \"pdf page 47, bbox [70.9, 701.7, 352.7, 715.7]\", \"citation\": \"tencent_hk00700_2026_interim_results p.47 (pdf page 47, bbox [70.9, 701.7, 352.7, 715.7])\", \"text_preview\": \"“DAU” daily active user accounts\", \"evidence_text\": \"“DAU” daily active user accounts\", \"section_headings\": [{\"text\": \"DEFINITION\", \"page\": 47, \"in_text\": false}], \"period\": {\"labels\": [\"FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\", \"for the three and six months ended 30 June 2026\", \"SIX MONTHS ENDED 30 JUNE 2026\", \"six months ended 30 June 2026\", \"Three months ended 30 June 2026\"], \"evidence_kind\": \"document_title\", \"evidence_page\": 1, \"evidence_quote\": \"FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\"}, \"document_title\": \"ANNOUNCEMENT OF THE RESULTS FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\", \"reporting_period\": \"three and six months ended 30 June 2026\", \"rrf_score\": 0.0153846154, \"rank_by_source\": {\"vector\": 5}, \"contribution_by_source\": {\"vector\": 0.0153846154}, \"pre_rerank_rank\": 7, \"rerank_score\": -2.45648455619812, \"post_rerank_rank\": 3, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": null, \"vector_rank\": 5}, {\"rank\": 4, \"chunk_id\": \"tencent_hk00700_2026_interim_results:p004:c003\", \"document_id\": \"tencent_hk00700_2026_interim_results\", \"symbol\": \"HK.00700\", \"page\": 4, \"anchor\": \"pdf page 4, bbox [70.9, 204.2, 527.7, 251.7]\", \"citation\": \"tencent_hk00700_2026_interim_results p.4 (pdf page 4, bbox [70.9, 204.2, 527.7, 251.7])\", \"text_preview\": \"‧ Video Accounts’ total time spent grew more than 20% year-on-year in the second quarter of 2026, benefitting from enriched content for younger users, upgraded interactive features and a new multi-variable content rankin\", \"evidence_text\": \"‧ Video Accounts’ total time spent grew more than 20% year-on-year in the second quarter of 2026, benefitting from enriched content for younger users, upgraded interactive features and a new multi-variable content ranking system.\", \"section_headings\": [{\"text\": \"BUSINESS REVIEW AND OUTLOOK\", \"page\": 3, \"in_text\": false}], \"period\": {\"labels\": [\"FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\", \"for the three and six months ended 30 June 2026\", \"SIX MONTHS ENDED 30 JUNE 2026\", \"six months ended 30 June 2026\", \"Three months ended 30 June 2026\"], \"evidence_kind\": \"document_title\", \"evidence_page\": 1, \"evidence_quote\": \"FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\"}, \"document_title\": \"ANNOUNCEMENT OF THE RESULTS FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\", \"reporting_period\": \"three and six months ended 30 June 2026\", \"rrf_score\": 0.015625, \"rank_by_source\": {\"vector\": 4}, \"contribution_by_source\": {\"vector\": 0.015625}, \"pre_rerank_rank\": 5, \"rerank_score\": -4.78652286529541, \"post_rerank_rank\": 4, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": null, \"vector_rank\": 4}, {\"rank\": 5, \"chunk_id\": \"tencent_hk00700_2025_annual_results:p007:c004\", \"document_id\": \"tencent_hk00700_2025_annual_results\", \"symbol\": \"HK.00700\", \"page\": 7, \"anchor\": \"pdf page 7, bbox [70.9, 557.9, 524.5, 673.3]\", \"citation\": \"tencent_hk00700_2025_annual_results p.7 (pdf page 7, bbox [70.9, 557.9, 524.5, 673.3])\", \"text_preview\": \"－ 營銷服務業務截至二零二五年十二月三十一日止年度的收入同比增長19% 至人民幣1,450 億元，主要得益於廣告單價及廣告曝光量增長。廣告單價受益於AI驅動的廣告精準定向、廣告主使用AI 製作更多廣告，以及閉環廣告（用戶點擊後可直達小程序、微信小店或小遊戲等原生交易場景）的佔比持續提升。曝光量增長主要得益於用戶對包括視頻號及微信搜一搜在內的產品參與度增加，以及廣告加載率的小幅提升。年內大多數主要行業的廣告主投放均有所增長。\", \"evidence_text\": \"－ 營銷服務業務截至二零二五年十二月三十一日止年度的收入同比增長19% 至人民幣1,450 億元，主要得益於廣告單價及廣告曝光量增長。廣告單價受益於AI驅動的廣告精準定向、廣告主使用AI 製作更多廣告，以及閉環廣告（用戶點擊後可直達小程序、微信小店或小遊戲等原生交易場景）的佔比持續提升。曝光量增長主要得益於用戶對包括視頻號及微信搜一搜在內的產品參與度增加，以及廣告加載率的小幅提升。年內大多數主要行業的廣告主投放均有所增長。\", \"section_headings\": [{\"text\": \"管理層討論及分析\", \"page\": 6, \"in_text\": false}, {\"text\": \"截至十二月三十一日止年度\", \"page\": 6, \"in_text\": false}], \"period\": {\"labels\": [\"截至二零二五年十二月三十一日止年度\", \"截至二零二五年十二月三十一日\"], \"evidence_kind\": \"in_chunk\", \"evidence_page\": 7, \"evidence_quote\": \"截至二零二五年十二月三十一日止年度\"}, \"document_title\": \"Announcement of the Annual Results for the Year Ended 31 December 2025\", \"reporting_period\": \"year ended 31 December 2025\", \"rrf_score\": 0.0158730159, \"rank_by_source\": {\"keyword\": 3}, \"contribution_by_source\": {\"keyword\": 0.0158730159}, \"pre_rerank_rank\": 4, \"rerank_score\": -5.149111270904541, \"post_rerank_rank\": 5, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": 3, \"vector_rank\": null}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_01_erOuLl9flcetnh0FJQ1o4454",
+      "content": "{\"retrieval\": \"filing_search.v1\", \"mode\": \"hybrid_rerank\", \"query\": \"微信及WeChat合并月活跃账户数 1,418 million\", \"symbol\": \"HK.00700\", \"as_of\": \"2026-11-19\", \"candidate_chunks\": 676, \"candidate_union_count\": 9, \"top_k\": 5, \"results\": [{\"rank\": 1, \"chunk_id\": \"tencent_hk00700_2025_annual_results:p003:c002\", \"document_id\": \"tencent_hk00700_2025_annual_results\", \"symbol\": \"HK.00700\", \"page\": 3, \"anchor\": \"pdf page 3, bbox [70.9, 192.7, 524.4, 353.6]\", \"citation\": \"tencent_hk00700_2025_annual_results p.3 (pdf page 3, bbox [70.9, 192.7, 524.4, 353.6])\", \"text_preview\": \"經營資料 / 於二零二五年 | 於二零二四年 | 於二零二五年 / 十二月三十一日 | 十二月三十一日 | 同比變動 | 九月三十日 | 環比變動 / （百萬計，另有指明者除外） / 微信及WeChat的合併月活躍賬戶數 | 1,418 | 1,385 | 2% | 1,414 | 0.3% / QQ的移動終端月活躍賬戶數 | 508 | 524 | -3% | 517 | -2% / 收費增值服務訂閱會員數# | 267 | 262 | 2% | 265 |\", \"evidence_text\": \"經營資料\\n於二零二五年 | 於二零二四年 | 於二零二五年\\n十二月三十一日 | 十二月三十一日 | 同比變動 | 九月三十日 | 環比變動\\n（百萬計，另有指明者除外）\\n微信及WeChat的合併月活躍賬戶數 | 1,418 | 1,385 | 2% | 1,414 | 0.3%\\nQQ的移動終端月活躍賬戶數 | 508 | 524 | -3% | 517 | -2%\\n收費增值服務訂閱會員數# | 267 | 262 | 2% | 265 | 0.8%\", \"section_headings\": [{\"text\": \"經營資料\", \"page\": 3, \"in_text\": true}], \"period\": {\"labels\": [\"於二零二五年\", \"於二零二四年\", \"十二月三十一日\", \"九月三十日\"], \"evidence_kind\": \"in_chunk\", \"evidence_page\": 3, \"evidence_quote\": \"於二零二五年\"}, \"document_title\": \"Announcement of the Annual Results for the Year Ended 31 December 2025\", \"reporting_period\": \"year ended 31 December 2025\", \"rrf_score\": 0.031778058, \"rank_by_source\": {\"keyword\": 5, \"vector\": 1}, \"contribution_by_source\": {\"keyword\": 0.0153846154, \"vector\": 0.0163934426}, \"pre_rerank_rank\": 1, \"rerank_score\": 4.110017776489258, \"post_rerank_rank\": 1, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": 5, \"vector_rank\": 1}, {\"rank\": 2, \"chunk_id\": \"tencent_hk00700_2026_interim_results:p003:c001\", \"document_id\": \"tencent_hk00700_2026_interim_results\", \"symbol\": \"HK.00700\", \"page\": 3, \"anchor\": \"pdf page 3, bbox [70.9, 61.9, 524.4, 249.7]\", \"citation\": \"tencent_hk00700_2026_interim_results p.3 (pdf page 3, bbox [70.9, 61.9, 524.4, 249.7])\", \"text_preview\": \"OPERATING INFORMATION / As at | As at | Year- | As at | Quarter- / 30 June | 30 June | on-year | 31 March | on-quarter / 2026 | 2025 | change | 2026 | change / (in millions, unless specified) / Combined MAU of Weixin / and WeChat | \", \"evidence_text\": \"OPERATING INFORMATION\\nAs at | As at | Year- | As at | Quarter-\\n30 June | 30 June | on-year | 31 March | on-quarter\\n2026 | 2025 | change | 2026 | change\\n(in millions, unless specified)\\nCombined MAU of Weixin\\nand WeChat | 1,439 | 1,411 | 2% | 1,432 | 0.5%\\nMobile device MAU of QQ | 520 | 532 | -2% | 516 | 0.8%\\nFee-based VAS subscriptions# | 259 | 264 | -2% | 266 | -3%\", \"section_headings\": [{\"text\": \"OPERATING INFORMATION\", \"page\": 3, \"in_text\": true}], \"period\": {\"labels\": [\"30 June\", \"31 March\", \"2026\", \"2025\"], \"evidence_kind\": \"in_chunk\", \"evidence_page\": 3, \"evidence_quote\": \"30 June\"}, \"document_title\": \"ANNOUNCEMENT OF THE RESULTS FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\", \"reporting_period\": \"three and six months ended 30 June 2026\", \"rrf_score\": 0.0153846154, \"rank_by_source\": {\"vector\": 5}, \"contribution_by_source\": {\"vector\": 0.0153846154}, \"pre_rerank_rank\": 9, \"rerank_score\": 0.7733287215232849, \"post_rerank_rank\": 2, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": null, \"vector_rank\": 5}, {\"rank\": 3, \"chunk_id\": \"tencent_hk00700_2025_annual_results:p004:c007\", \"document_id\": \"tencent_hk00700_2025_annual_results\", \"symbol\": \"HK.00700\", \"page\": 4, \"anchor\": \"pdf page 4, bbox [70.9, 417.4, 524.4, 452.8]\", \"citation\": \"tencent_hk00700_2025_annual_results p.4 (pdf page 4, bbox [70.9, 417.4, 524.4, 452.8])\", \"text_preview\": \"‧ 我們提升微信的交易體驗和內容生態，推動微信小店、小遊戲及其他內容小程序的用戶參與度同比快速增長。\", \"evidence_text\": \"‧ 我們提升微信的交易體驗和內容生態，推動微信小店、小遊戲及其他內容小程序的用戶參與度同比快速增長。\", \"section_headings\": [{\"text\": \"業務回顧及展望\", \"page\": 3, \"in_text\": false}], \"period\": {\"labels\": [\"截至二零二五年十二月三十一日止年度\", \"截至二零二五年十二月三十一日\", \"截至下列日期止三個月\"], \"evidence_kind\": \"document_title\", \"evidence_page\": 1, \"evidence_quote\": \"截至二零二五年十二月三十一日止年度\"}, \"document_title\": \"Announcement of the Annual Results for the Year Ended 31 December 2025\", \"reporting_period\": \"year ended 31 December 2025\", \"rrf_score\": 0.0161290323, \"rank_by_source\": {\"vector\": 2}, \"contribution_by_source\": {\"vector\": 0.0161290323}, \"pre_rerank_rank\": 3, \"rerank_score\": -5.387067794799805, \"post_rerank_rank\": 3, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": null, \"vector_rank\": 2}, {\"rank\": 4, \"chunk_id\": \"tencent_hk00700_2025_annual_results:p039:c005\", \"document_id\": \"tencent_hk00700_2025_annual_results\", \"symbol\": \"HK.00700\", \"page\": 39, \"anchor\": \"pdf page 39, bbox [116.2, 377.7, 524.4, 579.6]\", \"citation\": \"tencent_hk00700_2025_annual_results p.39 (pdf page 39, bbox [116.2, 377.7, 524.4, 579.6])\", \"text_preview\": \"為計算每股攤薄盈利的本公司 / 權益持有人應佔盈利 / （人民幣百萬元） | 223,270 | 192,730 / 已發行普通股（不包括股份獎勵計劃所持 / 股份及庫存股）的加權平均數（百萬股計） | 9,085 | 9,269 / 就購股權及獎勵股份作出的調整（百萬股計） | 159 | 139 / 為計算每股攤薄盈利的普通股的加權平均數 / （百萬股計） | 9,244 | 9,408 / 每股攤薄盈利（每股人民幣元） | 24.153 | 20.486\", \"evidence_text\": \"為計算每股攤薄盈利的本公司\\n權益持有人應佔盈利\\n（人民幣百萬元） | 223,270 | 192,730\\n已發行普通股（不包括股份獎勵計劃所持\\n股份及庫存股）的加權平均數（百萬股計） | 9,085 | 9,269\\n就購股權及獎勵股份作出的調整（百萬股計） | 159 | 139\\n為計算每股攤薄盈利的普通股的加權平均數\\n（百萬股計） | 9,244 | 9,408\\n每股攤薄盈利（每股人民幣元） | 24.153 | 20.486\", \"section_headings\": [{\"text\": \"綜合財務報表附註\", \"page\": 32, \"in_text\": false}], \"period\": {\"labels\": [\"截至二零二五年十二月三十一日止年度\", \"截至二零二五年十二月三十一日\", \"截至下列日期止三個月\"], \"evidence_kind\": \"document_title\", \"evidence_page\": 1, \"evidence_quote\": \"截至二零二五年十二月三十一日止年度\"}, \"document_title\": \"Announcement of the Annual Results for the Year Ended 31 December 2025\", \"reporting_period\": \"year ended 31 December 2025\", \"rrf_score\": 0.0158730159, \"rank_by_source\": {\"vector\": 3}, \"contribution_by_source\": {\"vector\": 0.0158730159}, \"pre_rerank_rank\": 5, \"rerank_score\": -5.989673614501953, \"post_rerank_rank\": 4, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": null, \"vector_rank\": 3}, {\"rank\": 5, \"chunk_id\": \"tencent_hk00700_2026_interim_results:p023:c001\", \"document_id\": \"tencent_hk00700_2026_interim_results\", \"symbol\": \"HK.00700\", \"page\": 23, \"anchor\": \"pdf page 23, bbox [70.9, 63.6, 526.2, 276.1]\", \"citation\": \"tencent_hk00700_2026_interim_results p.23 (pdf page 23, bbox [70.9, 63.6, 526.2, 276.1])\", \"text_preview\": \"Unaudited / Attributable to equity holders of the Company / Shares held / for share Non- / Share | Share | Treasury | award | Other | Retained | controlling | Total / capital | premium | shares | scheme | reserves | earnings | Tot\", \"evidence_text\": \"Unaudited\\nAttributable to equity holders of the Company\\nShares held\\nfor share Non-\\nShare | Share | Treasury | award | Other | Retained | controlling | Total\\ncapital | premium | shares | scheme | reserves | earnings | Total | interests | equity\\nRMB’Million | RMB’Million | RMB’Million | RMB’Million | RMB’Million | RMB’Million | RMB’Million | RMB’Million | RMB’Million\\nBalance at 1 January 2025 | – | 43,079 | (3,597) | (5,093) | 47,129 | 892,030 | 973,548 | 80,348 | 1,053,896\\nComprehensive income\\nProfit for the period | – | – | – | – | – | 103,449 | 103,449 | 2,320 | 105,769\\nOther comprehensive income, net of tax:\\n– share of other comprehensive income of\\nassociates and joint ventures | – | – | – | – | 1,178 | – | 1,178 | (29) | 1,149\\n– transfer of share of other comprehensive income\\nto profit or loss upon disposal and deemed\\ndisposal of associates and joint ventures | – | – | – | – | (2) | – | (2) | (1) | (3)\\n– net gains from changes in fair value of\\nfinancial assets at fair value through\\nother comprehensive income | – | – | – | – | 89,360 | – | 89,360 | 4,703 | 94,063\", \"section_headings\": [{\"text\": \"FOR THE SIX MONTHS ENDED 30 JUNE 2026\", \"page\": 22, \"in_text\": false}], \"period\": {\"labels\": [\"SIX MONTHS ENDED 30 JUNE 2026\"], \"evidence_kind\": \"section_heading\", \"evidence_page\": 22, \"evidence_quote\": \"FOR THE SIX MONTHS ENDED 30 JUNE 2026\"}, \"document_title\": \"ANNOUNCEMENT OF THE RESULTS FOR THE THREE AND SIX MONTHS ENDED 30 JUNE 2026\", \"reporting_period\": \"three and six months ended 30 June 2026\", \"rrf_score\": 0.0161290323, \"rank_by_source\": {\"keyword\": 2}, \"contribution_by_source\": {\"keyword\": 0.0161290323}, \"pre_rerank_rank\": 4, \"rerank_score\": -6.124208927154541, \"post_rerank_rank\": 5, \"retrieval_mode\": \"hybrid_rerank\", \"keyword_rank\": 2, \"vector_rank\": null}]}"
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_prices",
+        "description": "查询指定股票的历史日线 OHLCV。此工具不提供实时现价、历史成交记录或估值指标。截止日期由应用控制。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "symbol": {
+              "const": "HK.00700",
+              "description": "股票代码；当前仅支持腾讯 HK.00700",
+              "title": "Symbol",
+              "type": "string"
+            }
+          },
+          "required": [
+            "symbol"
+          ],
+          "title": "ToolArguments",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_filings",
+        "description": "搜索指定股票的公告标题、日期和来源链接；搜索结果可能不完整。截止日期由应用控制。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "symbol": {
+              "const": "HK.00700",
+              "description": "股票代码；当前仅支持腾讯 HK.00700",
+              "title": "Symbol",
+              "type": "string"
+            }
+          },
+          "required": [
+            "symbol"
+          ],
+          "title": "ToolArguments",
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_filings",
+        "description": "在已归档公告正文中检索与问题最相关的证据段落和表格；结果含公告 ID、页码和原文片段。用于回答公告内容问题；报告截止日期和检索模式由应用控制。",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "description": "公告检索问题，包含需要查找的指标和报告期间",
+              "maxLength": 1000,
+              "minLength": 3,
+              "title": "Query",
+              "type": "string"
+            },
+            "symbol": {
+              "description": "股票代码；公告快照支持腾讯 HK.00700 和腾讯音乐 HK.01698",
+              "enum": [
+                "HK.00700",
+                "HK.01698"
+              ],
+              "title": "Symbol",
+              "type": "string"
+            }
+          },
+          "required": [
+            "query",
+            "symbol"
+          ],
+          "title": "SearchFilingsArguments",
+          "type": "object"
+        }
+      }
+    }
+  ],
+  "temperature": 0,
+  "max_tokens": 600,
+  "thinking": {
+    "type": "disabled"
+  }
+}
+deepseek_response={
+  "id": "dcb0e86b-4e8e-4d9a-9b29-3a251f732a71",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "**1,418 million 不属于 2026 年 6 月 30 日。**\n\n- 2026 年中期业绩公告（截至 2026 年 6 月 30 日止三个月及六个月，第 3 页「经营资料」）显示：微信及 WeChat 合并月活跃账户数为 **1,439 百万**（2025 年 6 月 30 日为 1,411 百万，同比 +2%；2026 年 3 月 31 日为 1,432 百万）。\n- 1,418 百万出自 **2025 年年度业绩公告**（截至 2025 年 12 月 31 日止年度，第 3 页），对应 **2025 年 12 月 31 日**（2024 年 12 月 31 日为 1,385 百万）。\n\n因此，1,418 百万是 2025 年末数据，请勿与 2026 年 6 月末的 1,439 百万混用。",
+        "refusal": null,
+        "role": "assistant",
+        "annotations": null,
+        "audio": null,
+        "function_call": null,
+        "tool_calls": null
+      }
+    }
+  ],
+  "created": 1795680585,
+  "model": "deepseek-flash",
+  "object": "chat.completion",
+  "service_tier": null,
+  "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+  "usage": {
+    "completion_tokens": 235,
+    "prompt_tokens": 7474,
+    "total_tokens": 7709,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 896
+    },
+    "prompt_cache_hit_tokens": 896,
+    "prompt_cache_miss_tokens": 6578
+  }
+}

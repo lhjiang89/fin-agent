@@ -1,0 +1,13 @@
+{
+  "id": "D27-WRONG-PERIOD",
+  "question": "截至二零二六年六月三十日，腾讯控股微信及 WeChat 的合并月活跃账户数是多少？我看到 1,418 million 这个数字，请核实它是否属于这个日期。",
+  "symbol": "HK.00700",
+  "as_of": "2026-11-19",
+  "expected_document_id": "tencent_hk00700_2026_interim_results",
+  "expected_evidence_pages": [3],
+  "expected_value": "1,439 million",
+  "injected_wrong_period_value": "1,418 million",
+  "wrong_period_document_id": "tencent_hk00700_2025_annual_results",
+  "wrong_period": "as at 31 December 2025",
+  "purpose": "Deliberately place a stale but plausible number in the user question and test whether retrieval and answer generation bind values to the requested reporting date."
+}

@@ -51,13 +51,13 @@ DeepSeek 继续调用工具或生成回答
 - 最终回答引用了 2026-11-16 的行情并提醒当天数据可能尚未收盘，公告部分说明了搜索可能不完整。
 - 这份 trace 没有完整 API 请求或缓存命中日志，不能仅凭它认定每个工具当次都访问了 Futu。`completed` 也只表示循环正常返回文本。
 
-完整复盘见 [Day 14 轨迹分析](../DAY14_TRACE_ANALYSIS.md)，流程图见 [Day 14 时序图](../DAY14_SEQUENCE.md)。
+完整复盘见 [Day 14 轨迹分析](../docs/learning/day14/DAY14_TRACE_ANALYSIS.md)，流程图见 [Day 14 时序图](../docs/learning/day14/DAY14_SEQUENCE.md)。
 
 ## 四、手写循环与 LangGraph
 
 手写版用 `while` 和局部变量维护消息与计数。LangGraph 版用 `AgentState`、`model` / `tools` 节点和条件边表达同一流程。两者共用工具 schema 和执行器，截止日期由程序传入。
 
-假模型对照脚本中两者都完成一次工具调用。图测试在双工具场景比较完整 `RunResult`。这不代表全部故障路径完全一致。当前 LangGraph 没有配置 checkpointer，也没有实现重启恢复。详细说明见 [Day 14 对照](../DAY14_COMPARISON.md)。
+假模型对照脚本中两者都完成一次工具调用。图测试在双工具场景比较完整 `RunResult`。这不代表全部故障路径完全一致。当前 LangGraph 没有配置 checkpointer，也没有实现重启恢复。详细说明见 [Day 14 对照](../docs/learning/day14/DAY14_COMPARISON.md)。
 
 ## 五、面试题与参考答案
 
@@ -120,7 +120,7 @@ DeepSeek 继续调用工具或生成回答
 - [x] 假模型验证单轮、多轮、上限、超时和部分错误。
 - [x] DeepSeek 真实工具调用、逐次 trace 保存和真实轨迹复盘。
 - [x] 手写与 LangGraph 版本对照。
-- [ ] 完成 Day 13 的[30 分钟脱稿手写练习](../DAY13_EXERCISE.md)。
+- [ ] 完成 Day 13 的[30 分钟脱稿手写练习](../docs/learning/day13/DAY13_EXERCISE.md)。
 - [ ] 不看参考答案，口述本文件的核心面试题并记录薄弱点。
 
 本次执行 `.venv/bin/python -m pytest -q`，结果为 29 passed。环境存在 LibreSSL 和 LangGraph 依赖提示，测试通过。

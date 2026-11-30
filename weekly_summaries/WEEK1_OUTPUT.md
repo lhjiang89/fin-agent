@@ -344,4 +344,4 @@ JSON 合法只说明格式符合要求，不代表事实正确。模型可能引
 - [行情测试](../tests/test_market_data.py)
 - [模型输出测试](../tests/test_llm.py)
 - 运行记录保存在 `runs/`，每次运行使用独立文件。
-- [84 天实践日历](../DAILY_PLAN.md)
+- [84 天实践日历](../docs/learning/DAILY_PLAN.md)

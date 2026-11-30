@@ -24,7 +24,8 @@ class AgentState(TypedDict):
 
 
 def run_graph_agent(model, question: str, cutoff: str, max_steps: int = 5,
-                    timeout_seconds: float = 30, max_retries: int = 1) -> RunResult:
+                    timeout_seconds: float = 30, max_retries: int = 1,
+                    retrieval_mode: str = "hybrid_rerank") -> RunResult:
     """Run the same model.complete interface used by the hand-written loop."""
     if max_steps < 0 or max_retries < 0 or timeout_seconds <= 0:
         raise ValueError("max_steps and max_retries must be nonnegative and timeout_seconds positive")
@@ -66,7 +67,9 @@ def run_graph_agent(model, question: str, cutoff: str, max_steps: int = 5,
                 arguments = json.loads(call["function"]["arguments"])
                 for attempt in range(max_retries + 1):
                     try:
-                        result = call_with_deadline(execute_read_only_tool, name, arguments, state["cutoff"])
+                        result = call_with_deadline(
+                            execute_read_only_tool, name, arguments, state["cutoff"], retrieval_mode
+                        )
                         break
                     except (ConnectionError, OSError) as exc:
                         logger.warning("tool error id=%s type=%s attempt=%d", call_id, type(exc).__name__, attempt + 1)
