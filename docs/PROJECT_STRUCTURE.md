@@ -16,6 +16,7 @@ fin-agent/
 │   └── interview/          # 面试练习题和复习材料
 ├── weekly_summaries/       # 按周归档的学习总结
 ├── runs/                   # Agent 真实运行轨迹（每次运行单独留档）
+├── .state/                 # 本地 SQLite 会话状态（忽略，不提交）
 ├── output/                 # 对外展示素材，例如小红书图文
 ├── README.md               # 项目快速开始和运行方式
 └── requirements.txt        # Python 依赖
@@ -28,5 +29,5 @@ fin-agent/
 - 周总结统一放在 `weekly_summaries/WEEK{周数}_OUTPUT.md`。
 - 机器可读评测输入、结果和评测过程说明放在 `evals/`；原始行情/公告样本放在 `fixtures/`。
 - 运行脚本只放在 `scripts/`，可复用业务实现只放在 `fin_agent/`。
-- `runs/` 保存 Agent 运行时生成的 trace；`evals/runs/` 保存评测脚本产出的可复现结果，两者用途不同。
+- `.state/` 保存本机线程状态数据库，属于运行时私有数据，不提交；`runs/` 保存 Agent 运行时生成的 trace；`evals/runs/` 保存评测脚本产出的可复现结果，两者用途不同。
 - `output/` 用于导出的展示成品，不存代码运行数据或学习记录。

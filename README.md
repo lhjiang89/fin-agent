@@ -64,4 +64,11 @@ python -m scripts.run_agent --engine graph --as-of 2026-11-13 --question '查询
 ~~~
 
 工具调用轨迹保存到 `runs/`，包含问题和工具结果；请求和响应打印到 stderr。
+
+Day 29 起可为会话指定用户和线程 ID，状态保存在本地 SQLite，退出进程后可读取：
+
+~~~sh
+python -m scripts.run_agent --user-id local --thread-id tencent-01 --as-of 2026-11-19 --question '查询腾讯中期 MAU'
+python -m scripts.run_agent --user-id local --thread-id tencent-01 --show-session
+~~~
 # fin-agent
